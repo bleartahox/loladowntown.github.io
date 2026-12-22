@@ -1,6 +1,28 @@
 # Deployment
 
-Target: **Vercel** + **Supabase** + **Resend**. Nothing has been deployed or published. Every step below needs the owner's accounts and approval.
+Target: **Vercel** + **Supabase** + **Resend**. Every step below needs the owner's accounts and approval.
+
+## 0. Current setup: push to GitHub = deploy on Vercel
+
+- **GitHub:** https://github.com/bleartahox/loladowntown.github.io (branch `main`, public)
+- **Vercel:** project `blearta/lola-downtown` (account `bleartahox`), connected to that repository
+- **Live URL:** https://lola-downtown.vercel.app
+
+Vercel deploys automatically from GitHub. Nothing needs to be run by hand:
+
+```bash
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+- A push to **`main`** builds and publishes to **Production** (https://lola-downtown.vercel.app) in about 1–2 minutes.
+- A push to **any other branch** creates a **Preview** deployment with its own URL; Production is unchanged.
+- If a build fails, the previous version stays live. See the error under Vercel → Project → Deployments.
+- Check status from the terminal: `vercel ls lola-downtown`.
+- Changing environment variables does **not** trigger a deploy: redeploy from Vercel → Deployments → ⋯ → Redeploy, or push a new commit.
+
+Supabase and Resend are not connected yet, so the live site runs in **demo mode**.
 
 ## 1. Supabase
 
@@ -34,7 +56,7 @@ Every email attempt is logged in `notification_logs`. A failed email never loses
 
 ## 3. Vercel
 
-1. Import the repository. The framework preset is **Next.js**; keep the default commands.
+1. Import the repository. The framework preset is **Next.js**; keep the default commands. (Done on 2026-12-22: see section 0.)
 2. Add the environment variables from `.env.example` for **Production** (and Preview if wanted):
 
 | Variable | Notes |
