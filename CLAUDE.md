@@ -11,7 +11,8 @@ The full original brief and design decisions are summarised in README.md; conten
 - Runs in **demo mode** (no Supabase env): reservations answer honestly that they can't be sent; admin is locked.
 - Last checks all passed: tsc, eslint (0 errors, 12 warnings), vitest 28/28, build, Playwright 33 passed / 1 skipped.
 - Lighthouse (local, demo): home 86 mobile / 99 desktop performance; accessibility 97–100. Not re-run after the last two a11y fixes.
-- Live Supabase and Resend have never been tested. Nothing has been published or deployed.
+- Live Supabase and Resend have never been tested.
+- 2026-12-22: code is on GitHub (public) at github.com/bleartahox/loladowntown.github.io, branch main. Vercel project blearta/lola-downtown (account bleartahox) is connected to it: every push to main deploys to https://lola-downtown.vercel.app. No env vars set on Vercel yet, so it runs in demo mode.
 
 ## Waiting on the owner
 
