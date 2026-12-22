@@ -1,0 +1,18 @@
+import { chromium, devices } from "@playwright/test";
+import { readFileSync } from "node:fs";
+const [base = "http://localhost:3100", pathName = "/sq", out = "trace.json"] = process.argv.slice(2);
+const b = await chromium.launch();
+const ctx = await b.newContext({ ...devices["Pixel 7"] });
+const page = await ctx.newPage();
+const cdp = await ctx.newCDPSession(page);
+await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+await b.startTracing(page, { path: out, categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "blink", "cc", "gpu"] });
+await page.goto(base + pathName, { waitUntil: "load" });
+await page.waitForTimeout(4000);
+await b.stopTracing();
+await b.close();
+const { traceEvents } = JSON.parse(readFileSync(out, "utf8"));
+const main = traceEvents.find((e) => e.name === "thread_name" && e.args?.name === "CrRendererMain");
+const tot = {};
+for (const e of traceEvents) if (e.ph === "X" && e.tid === main?.tid && e.pid === main?.pid && e.dur) tot[e.name] = (tot[e.name] ?? 0) + e.dur / 1000;
+console.log(Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([k, v]) => `${k.padEnd(34)} ${Math.round(v)} ms`).join("\n"));

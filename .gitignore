@@ -30,3 +30,6 @@ next-env.d.ts
 # Raw Instagram reference screenshots are art direction only, not for publication
 /references/instagram/*
 !/references/instagram/README.md
+
+# temporary scripts
+.*.tmp.mjs

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Temporary favicon: yellow door + hand-drawn "l." (replace with the approved KING lola. mark) -->
+  <rect width="64" height="64" fill="#E9B900"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#151513" stroke-opacity=".18" stroke-width="1.2"/>
+  <path d="M30.5 12.5c-1.6 7.2-3.4 17.6-3.9 25.1-.4 5.5.6 9.9 4.4 10.6 2 .4 3.9-.6 5.4-2.1" fill="none" stroke="#151513" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42.6" cy="46.2" r="3.6" fill="#151513"/>
+</svg>
