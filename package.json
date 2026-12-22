@@ -1,0 +1,53 @@
+{
+  "name": "lola-downtown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lola Downtown, Prishtina. Lola by day, Lolita by night.",
+  "scripts": {
+    "predev": "node scripts/build-art.mjs && node scripts/build-illustrations.mjs",
+    "dev": "next dev --port 3000",
+    "prebuild": "node scripts/build-art.mjs && node scripts/build-illustrations.mjs",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:sql": "node scripts/verify-migrations.mjs",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run test:sql && npm run build"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.22",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "libphonenumber-js": "^1.13.19",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.4",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "resend": "^6.49.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
