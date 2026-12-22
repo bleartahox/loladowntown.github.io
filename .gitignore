@@ -33,3 +33,7 @@ next-env.d.ts
 
 # temporary scripts
 .*.tmp.mjs
+
+.vercel
+.env*
+!.env.example
