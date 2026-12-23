@@ -61,7 +61,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* 2 · Lola by day */}
       <section className="wrap grid-12 gap-y-10 pb-[clamp(24px,5vh,64px)] pt-[clamp(56px,10vh,120px)]">
         <div className="col-span-12 md:col-span-7" data-reveal="mask">
-          <Photo className="aspect-[5/4]" art="arch-day" alt={t("dayTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 58vw, 100vw" />
+          <Photo eager className="aspect-[5/4]" art="arch-day" alt={t("dayTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 58vw, 100vw" />
         </div>
         <div className="col-span-12 self-end md:col-span-4 md:col-start-9">
           <h2 className="t-title">{t("dayTitle")}</h2>
