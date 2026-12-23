@@ -37,6 +37,8 @@ interface PhotoProps {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** Start loading right away (no lazy-load) without the high fetch priority of `priority`. */
+  eager?: boolean;
   /** Shown on placeholder artwork so nobody mistakes it for photography */
   placeholderLabel?: string;
   zoom?: boolean;
@@ -54,6 +56,7 @@ export function Photo({
   className = "",
   sizes = "100vw",
   priority = false,
+  eager = false,
   placeholderLabel,
   zoom = false,
   parallax = false,
@@ -63,7 +66,7 @@ export function Photo({
   return (
     <div className={`frame ${zoom ? "frame-zoom" : ""} ${className}`}>
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${inner}`} quality={80} />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} loading={priority ? undefined : eager ? "eager" : undefined} className={`object-cover ${inner}`} quality={80} />
       ) : (
         <>
           {/* Placeholder art is a cached static SVG file: no DOM or hydration cost */}
@@ -72,7 +75,7 @@ export function Photo({
             src={artSrc(art)}
             alt={alt}
             decoding="async"
-            loading={priority ? "eager" : "lazy"}
+            loading={priority || eager ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             className={`art absolute inset-0 h-full w-full object-cover ${inner}`}
           />

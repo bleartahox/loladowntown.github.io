@@ -17,7 +17,7 @@ export async function PlaceSection({ placeholder }: { placeholder?: string }) {
           <div className="relative col-span-12 lg:col-span-8">
             <div data-reveal="mask">
               <div className="swap swap-fade">
-                <Photo className="swap-day aspect-[4/3]" art="door-day" alt={t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
+                <Photo eager className="swap-day aspect-[4/3]" art="door-day" alt={t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
                 <Photo className="swap-night aspect-[4/3]" art="door-night" alt={t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
               </div>
             </div>
