@@ -591,6 +591,22 @@
     color: var(--color-text-secondary);
     opacity: 0.8;
   }
+  /* Browser autofill: keep the field on the section's own background
+     (Chrome/Safari paint it light blue, Firefox tints it with a filter) */
+  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    transition:
+      border-color 200ms,
+      box-shadow 200ms,
+      background-color 600000s 0s,
+      color 600000s 0s;
+  }
+  .input:autofill {
+    filter: none;
+  }
   .input:focus-visible {
     outline: none;
     box-shadow: 0 2px 0 0 var(--color-text);
