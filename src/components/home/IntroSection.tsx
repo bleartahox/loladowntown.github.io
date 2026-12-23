@@ -15,8 +15,8 @@ export async function IntroSection() {
 
   return (
     <section id="intro" aria-labelledby="intro-title" className="scheme-blush grain relative bg-bg text-fg">
-      <div className="wrap py-[clamp(72px,10vw,160px)] short:py-6">
-        <div className="relative mx-auto max-w-[1080px] border border-line px-5 py-14 short:py-7 sm:px-10 md:py-20">
+      <div className="wrap py-[clamp(72px,10vw,160px)] short:py-6 md:py-[clamp(64px,7vw,112px)]">
+        <div className="relative mx-auto max-w-[1080px] border border-line px-5 py-14 short:py-7 sm:px-10 md:py-14">
           <span aria-hidden="true" className="absolute inset-[6px] border border-line-soft" />
           <div className="relative flex flex-col items-center text-center">
             <ul data-draw className="flex items-stretch justify-center" aria-label={t("tags")}>

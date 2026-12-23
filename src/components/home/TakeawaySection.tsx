@@ -3,13 +3,13 @@ import { Photo } from "@/components/ui/Photo";
 import { Arrow } from "@/components/ui/Eyebrow";
 
 /** Lola, to go. Only rendered when the delivery link is verified (or in demo preview). */
-export async function TakeawaySection({ deliveryUrl, needsVerification, placeholder }: { deliveryUrl: string; needsVerification: boolean; placeholder?: string }) {
+export async function TakeawaySection({ deliveryUrl, placeholder }: { deliveryUrl: string; needsVerification: boolean; placeholder?: string }) {
   const t = await getTranslations("takeaway");
   const tc = await getTranslations("common");
 
   return (
     <section aria-labelledby="takeaway-title" className="grain relative overflow-hidden bg-[#ece2d0] text-ink" data-mode="day">
-      <div className="wrap grid-12 items-center gap-y-12 py-[clamp(80px,10vw,160px)] max-md:gap-y-7 max-md:py-[clamp(40px,7svh,64px)] short:gap-y-5 short:py-7">
+      <div className="wrap grid-12 items-center gap-y-12 py-[clamp(64px,7vw,112px)] max-md:gap-y-7 max-md:py-[clamp(40px,7svh,64px)] short:gap-y-5 short:py-7">
         <div className="col-span-12 md:col-span-5 md:col-start-2" data-reveal="mask">
           <Photo className="aspect-[3/4]" art="takeaway" alt={t("kicker")} sizes="(min-width:768px) 40vw, 100vw" placeholderLabel={placeholder} />
         </div>
@@ -18,9 +18,10 @@ export async function TakeawaySection({ deliveryUrl, needsVerification, placehol
           <h2 id="takeaway-title" className="t-editorial mt-4" data-reveal>
             {t("titleA")}
             <br />
-            <em className="relative">
+            {/* marker highlight across the lower half of "to go." */}
+            <em className="relative isolate inline-block">
+              <span aria-hidden="true" className="absolute -left-[0.06em] -right-[0.08em] bottom-[0.14em] -z-10 h-[0.42em] -rotate-[1deg] rounded-[2px] bg-lola/85" />
               {t("titleB")}
-              <span aria-hidden="true" className="absolute -bottom-1 left-0 h-[10px] w-full bg-lola/80 -z-10" />
             </em>
           </h2>
           <p className="t-body-lg mt-8 max-w-[30ch] short:mt-3">{t("body")}</p>
@@ -28,7 +29,6 @@ export async function TakeawaySection({ deliveryUrl, needsVerification, placehol
             {t("cta")} <Arrow />
             <span className="sr-only">{tc("opensNewTab")}</span>
           </a>
-          {needsVerification && <p className="mt-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6b5a3f]">Wolt link {tc("toVerify")}</p>}
         </div>
       </div>
     </section>

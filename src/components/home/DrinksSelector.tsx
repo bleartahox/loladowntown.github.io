@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface DrinkOption {
   id: string;
@@ -31,10 +31,48 @@ export function DrinksSelector({
   note: string;
 }) {
   const [active, setActive] = useState(0);
+  // Auto-play: the photos shuffle through the drinks on repeat. It pauses
+  // while the visitor hovers or focuses the selector, when it is off screen
+  // or the tab is hidden, and never runs with "reduce motion" turned on.
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
   const current = drinks[active];
+  const auto = !paused && visible && !reduced && drinks.length > 1;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    const el = rootRef.current;
+    const io = el ? new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !document.hidden), { threshold: 0.25 }) : null;
+    if (el && io) io.observe(el);
+    const onVis = () => { if (document.hidden) setVisible(false); else if (el && io) { io.unobserve(el); io.observe(el); } };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      mq.removeEventListener("change", sync);
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!auto) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % drinks.length), 3200);
+    return () => window.clearInterval(id);
+  }, [auto, drinks.length]);
 
   return (
-    <div className="grid-12 gap-y-10 max-md:gap-y-4">
+    <div
+      ref={rootRef}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setPaused(false); }}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false); }}
+      className="grid-12 gap-y-10 max-md:gap-y-4"
+    >
       <div className="relative col-span-5 md:col-span-6 lg:col-span-5">
         <div className="relative aspect-[3/4]">
           {drinks.map((d, i) => (
@@ -47,8 +85,12 @@ export function DrinksSelector({
               {d.media}
             </div>
           ))}
-          {/* handwritten circle annotation */}
-          <div aria-hidden="true" className="pointer-events-none absolute left-[18%] top-[10%] w-[64%] max-md:hidden">
+          {/* handwritten circle annotation: only for the pink cocktail it was drawn for */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[18%] top-[10%] w-[64%] transition-opacity duration-500 max-md:hidden"
+            style={{ opacity: current?.id === "pink-highball" ? 1 : 0 }}
+          >
             <svg viewBox="0 0 200 120" className="h-auto w-full text-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <path d="M150 14 C 90 2, 14 20, 10 62 C 6 104, 120 120, 176 92 C 206 76, 196 26, 128 16" />
             </svg>
@@ -81,7 +123,7 @@ export function DrinksSelector({
           ))}
         </ul>
         {current && (
-          <div aria-live="polite" className="mt-6 min-h-[96px] max-md:mt-3 max-md:min-h-0">
+          <div aria-live={auto ? "off" : "polite"} className="mt-6 min-h-[96px] max-md:mt-3 max-md:min-h-0">
             {current.description && <p className="t-body-lg max-md:text-[14px]">{current.description}</p>}
             {current.ingredients && (
               <p className="mt-2 text-[15px] text-fg-2 max-md:hidden">

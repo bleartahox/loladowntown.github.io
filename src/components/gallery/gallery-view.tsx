@@ -7,10 +7,10 @@ import { Gallery, type GalleryEntry } from "./Gallery";
 // Irregular but balanced editorial rhythm (repeats every 5 images)
 const PATTERN = [
   { layout: "col-span-12 md:col-span-8", aspect: "aspect-[16/10]" },
-  { layout: "col-span-6 md:col-span-4 md:mt-24", aspect: "aspect-[3/4]" },
+  { layout: "col-span-6 md:col-span-4 md:mt-12", aspect: "aspect-[3/4]" },
   { layout: "col-span-6 md:col-span-4", aspect: "aspect-[3/4]" },
-  { layout: "col-span-6 md:col-span-3 md:mt-32", aspect: "aspect-square" },
-  { layout: "col-span-6 md:col-span-5 md:translate-y-16", aspect: "aspect-[4/3]" },
+  { layout: "col-span-6 md:col-span-3 md:mt-16", aspect: "aspect-square" },
+  { layout: "col-span-6 md:col-span-5 md:translate-y-8", aspect: "aspect-[4/3]" },
 ];
 
 export async function GalleryView({ images, locale, limit, isDemo }: { images: GalleryImage[]; locale: Locale; limit?: number; isDemo: boolean }) {

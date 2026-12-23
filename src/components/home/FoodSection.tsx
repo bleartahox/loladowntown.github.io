@@ -8,9 +8,9 @@ import { formatPrice, l } from "@/lib/format";
 
 const LAYOUT = [
   "col-span-6 md:col-span-7",
-  "col-span-6 md:col-span-5 md:mt-28",
-  "col-span-12 max-md:hidden sm:col-span-6 md:col-span-4 md:col-start-2 md:-mt-10",
-  "col-span-12 max-md:hidden sm:col-span-6 md:col-span-5 md:col-start-7 md:mt-16",
+  "col-span-6 md:col-span-5 md:mt-16",
+  "col-span-12 max-md:hidden sm:col-span-6 md:col-span-4 md:col-start-2 md:-mt-6",
+  "col-span-12 max-md:hidden sm:col-span-6 md:col-span-5 md:col-start-7 md:mt-8",
 ];
 const ASPECT = ["aspect-[4/3]", "aspect-[4/5]", "aspect-square", "aspect-[5/4]"];
 
@@ -28,7 +28,7 @@ const NIGHT_PHOTOS: SectionPhoto[] = [P.shrimpNight, P.burrataServed, P.pasta, P
 
 function DishGrid({ items, photos, categories, locale, placeholder, demoLabel }: { items: MenuItem[]; photos: SectionPhoto[]; categories: MenuCategory[]; locale: Locale; placeholder?: string; demoLabel: string }) {
   return (
-    <div className="grid-12 gap-y-14 max-md:gap-y-6">
+    <div className="grid-12 gap-y-10 max-md:gap-y-6">
       {items.slice(0, 4).map((item, i) => {
         const category = categories.find((c) => c.id === item.categoryId);
         const price = formatPrice(item.priceCents, locale);
@@ -85,8 +85,8 @@ export async function FoodSection({
   return (
     <section aria-labelledby="food-title" className="section-pad relative bg-bg text-fg">
       <div className="wrap">
-        <Eyebrow className="mb-12 max-md:mb-5 lg:mb-16">{t("label")}</Eyebrow>
-        <div className="grid-12 mb-16 items-end gap-y-8 max-md:mb-6 max-md:gap-y-3 lg:mb-24">
+        <Eyebrow className="mb-8 max-md:mb-5 lg:mb-10">{t("label")}</Eyebrow>
+        <div className="grid-12 mb-10 items-end gap-y-8 max-md:mb-6 max-md:gap-y-3 lg:mb-14">
           <h2 id="food-title" data-reveal className="t-editorial col-span-12 lg:col-span-8">
             {t("titleA")} <em>{t("titleB")}</em>
             <span className="italic-display mt-3 block text-[0.52em] leading-none tracking-[-0.02em]">
@@ -112,7 +112,7 @@ export async function FoodSection({
           <DishGrid items={nightItems} photos={NIGHT_PHOTOS} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
         </div>
 
-        <div className="mt-16 flex justify-center max-md:mt-6 lg:mt-24">
+        <div className="mt-10 flex justify-center max-md:mt-6 lg:mt-14">
           <Link href="/menu" className="btn">
             {t("cta")} <Arrow />
           </Link>

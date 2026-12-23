@@ -192,7 +192,8 @@
   column-gap: clamp(14px, 2vw, 32px);
 }
 @utility section-pad {
-  padding-block: clamp(88px, 12vw, 200px);
+  /* One standard rhythm for every section on tablet and desktop */
+  padding-block: clamp(64px, 7vw, 112px);
   /* Phones: one screen per section */
   @media (max-width: 767.98px) {
     padding-block: clamp(36px, 6svh, 56px);

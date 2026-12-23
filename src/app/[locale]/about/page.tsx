@@ -6,7 +6,6 @@ import { Arrow, Eyebrow } from "@/components/ui/Eyebrow";
 import { MartiniOlive, OliveBranch, Seashell } from "@/components/brand/Illustrations";
 import { BarArch, EspressoSun } from "@/components/brand/Artwork";
 import { DuskMuse } from "@/components/brand/DuskMuse";
-import { Star } from "@/components/brand/Ornaments";
 import { isDemoMode } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/types/content";
@@ -35,7 +34,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {t("titleA")}
             <br />
             <em className="italic-display text-[0.8em]">{t("titleB")}</em>
-            <Star className="twinkle absolute -top-2 right-[6%] hidden h-7 w-7 text-lola sm:block" />
           </h1>
           <p className="place-lead place-gap max-w-[40ch] font-serif leading-snug">{t("lead")}</p>
           <div className="place-gap flex flex-wrap items-center gap-x-7 gap-y-3">

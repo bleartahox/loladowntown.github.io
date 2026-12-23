@@ -35,7 +35,7 @@ export async function EventsSection({ events, isDemo, instagram }: { events: Lol
         <span className="italic-display text-transparent [-webkit-text-stroke:1px_var(--color-border-soft)]">on? on? on?</span>
       </div>
       <div className="wrap relative">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-8 max-md:mb-5 max-md:gap-3 short:mb-3 lg:mb-20">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-8 max-md:mb-5 max-md:gap-3 short:mb-3 lg:mb-12">
           <h2 id="events-title" data-reveal className="italic-display text-[clamp(72px,13vw,220px)] leading-[0.8] max-md:text-[clamp(52px,15vw,64px)] tracking-[-0.045em]">
             {t("titleA")}
             <br />
@@ -58,7 +58,7 @@ export async function EventsSection({ events, isDemo, instagram }: { events: Lol
           <EventsEmpty handle={instagram.handle} url={instagram.url} a={t("emptyA")} b={t("emptyB", { handle: instagram.handle })} />
         )}
 
-        <div className="mt-14 flex justify-end max-md:mt-4 short:mt-2">
+        <div className="mt-10 flex justify-end max-md:mt-4 short:mt-2">
           <Link href="/events" className="link-arrow">
             {t("allEvents")} <Arrow />
           </Link>

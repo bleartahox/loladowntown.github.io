@@ -3,7 +3,6 @@ import { Link } from "@/i18n/navigation";
 import { Photo } from "@/components/ui/Photo";
 import { Stamp } from "@/components/brand/Stamp";
 import { HandArrow } from "@/components/brand/Illustrations";
-import { ModeLinkInline } from "@/components/layout/ModeSwitch";
 import { Arrow } from "@/components/ui/Eyebrow";
 import type { HoursLine } from "@/components/layout/HoursList";
 
@@ -13,18 +12,17 @@ import type { HoursLine } from "@/components/layout/HoursList";
  * shows before hydration and the page never reloads.
  */
 export async function Hero({
-  hours,
   heroDay,
   heroNight,
   placeholder,
 }: {
-  hours: HoursLine[];
+  /** No longer shown in the hero (the bottom strip was removed); kept so callers stay valid. */
+  hours?: HoursLine[];
   heroDay: string | null;
   heroNight: string | null;
   placeholder?: string;
 }) {
   const t = await getTranslations("hero");
-  const tc = await getTranslations("common");
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="hero relative isolate overflow-hidden">
@@ -58,11 +56,7 @@ export async function Hero({
       {/* TEXT */}
       <div className="wrap relative z-10 grid grid-cols-12">
         <div className="hero-copy col-span-12 flex flex-col lg:col-span-6">
-          <p className="hero-in t-label" style={{ ["--d" as string]: "0ms" }}>
-            {t("label")}
-          </p>
-
-          <h1 id="hero-title" className="mt-5 lg:mt-8">
+          <h1 id="hero-title">
             <span className="sr-only">{t("h1")}</span>
             <span aria-hidden="true" className="swap">
               <span className="swap-day hero-in hero-rise block" style={{ ["--d" as string]: "80ms" }}>
@@ -122,40 +116,6 @@ export async function Hero({
         </div>
       </div>
 
-      {/* BOTTOM STRIP */}
-      <div className="hero-strip relative z-10">
-        <div className="wrap">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4 py-5 text-[13px] lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              {hours.map((h) => (
-                <p key={h.days} className="leading-snug">
-                  <span className="text-fg-2">{h.days}</span> <span className="font-semibold">{h.time}</span>
-                </p>
-              ))}
-            </div>
-            <p className="lg:col-span-3">
-              <span className="text-fg-2">Rr. Ali Pashë Tepelena</span>
-              <br />
-              <span className="font-semibold">{tc("location")}</span>
-            </p>
-            <a href="#intro" className="hidden items-center gap-3 lg:col-span-2 lg:flex">
-              <span className="scroll-line" aria-hidden="true" />
-              <span className="t-label">{t("scroll")}</span>
-            </a>
-            <div className="col-span-2 lg:col-span-4 lg:text-right">
-              <div className="swap">
-                <ModeLinkInline to="night" className="swap-day link-u justify-self-start text-left font-serif text-[19px] italic lg:justify-self-end">
-                  {t("toNight")}
-                </ModeLinkInline>
-                <ModeLinkInline to="day" className="swap-night link-u justify-self-start text-left font-serif text-[19px] italic lg:justify-self-end">
-                  {t("toDay")}
-                </ModeLinkInline>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <style>{`
         .hero{min-height:max(640px,100svh);display:flex;flex-direction:column;padding-top:68px}
         .hero > .wrap{flex:1}
@@ -168,7 +128,6 @@ export async function Hero({
         [data-mode="night"] .hero-fade{opacity:1}
         .hero-stamp{position:absolute;right:-6px;top:-22px;width:96px;font-size:18px;z-index:3}
         .hero > .wrap{order:1;flex:0 0 auto}
-        .hero-strip{order:3}
         .hero-word-day{font-family:var(--font-serif);font-size:clamp(104px,30vw,150px);line-height:.78;letter-spacing:-.035em}
         .hero-tail-day{font-family:var(--font-display);font-style:italic;font-weight:800;font-size:clamp(40px,11vw,64px);line-height:.9;letter-spacing:-.02em;margin-left:.9em;margin-top:-.08em}
         .hero-word-night{font-family:var(--font-display);font-style:italic;font-weight:800;font-size:clamp(78px,22vw,118px);line-height:.84;letter-spacing:-.04em}
@@ -187,6 +146,7 @@ export async function Hero({
           .hero-copy h1{margin-top:10px}
           .hero-copy > .hero-in{margin-top:12px}
           .hero-media{flex:1 1 0;min-height:0;height:auto;margin-top:14px}
+          .hero-frame .frame{max-height:none}
           .hero-stamp{width:76px;font-size:15px;top:-16px}
           .hero-word-day{font-size:clamp(72px,21vw,104px)}
           .hero-tail-day{font-size:clamp(30px,8.4vw,44px)}
@@ -194,7 +154,6 @@ export async function Hero({
           .hero-tail-night{font-size:clamp(30px,8.4vw,44px)}
           .hero-copy .font-serif{font-size:19px}
           .hero-copy .swap.mt-7{margin-top:14px}
-          .hero-strip .py-5{padding-block:10px}
         }
         @media (min-width:1024px) and (max-width:1239.98px){
           .hero-note-day{display:none}
@@ -204,24 +163,22 @@ export async function Hero({
           .hero-note-day svg{margin-left:4rem;width:4.5rem}
         }
         @media (min-width:1024px){
-          .hero{display:block;padding-top:76px}
-          .hero > .wrap{min-height:calc(max(700px,100svh) - 76px - 86px)}
-          .hero-copy{justify-content:center;padding-top:0;padding-bottom:24px}
+          .hero{display:block;padding-top:76px;--hero-bottom:clamp(48px,7svh,80px)}
+          .hero > .wrap{min-height:calc(max(700px,100svh) - 76px)}
+          .hero-copy{justify-content:flex-end;padding-top:24px;padding-bottom:var(--hero-bottom)}
           .hero-media{position:absolute;margin:0;top:0;right:0;bottom:0;width:52%;height:auto}
-          [data-mode="day"] .hero-frame,:root:not([data-mode]) .hero-frame{clip-path:inset(104px 6vw 112px 3vw round 21.5vw 21.5vw 0 0)}
+          [data-mode="day"] .hero-frame,:root:not([data-mode]) .hero-frame{clip-path:inset(96px 2.5vw var(--hero-bottom) 1vw round 24.25vw 24.25vw 0 0)}
           [data-mode="night"] .hero-frame{clip-path:inset(0 0 0 0 round 0 0 0 0)}
           .hero-fade{background:linear-gradient(90deg,#111110 0%,rgb(17 17 16 / .55) 22%,transparent 55%),linear-gradient(0deg,rgb(17 17 16 / .85),transparent 30%)}
-          .hero-stamp{right:auto;left:calc(3vw - 58px);top:150px;width:124px;font-size:22px}
+          .hero-stamp{right:auto;left:calc(1vw - 58px);top:150px;width:124px;font-size:22px}
           [data-mode="night"] .hero-stamp{left:-40px;top:auto;bottom:140px}
           .hero-stamp{transition:left 900ms var(--ease-lola),top 900ms var(--ease-lola),bottom 900ms var(--ease-lola)}
           .hero-word-day{font-size:clamp(150px,17vw,300px)}
           .hero-tail-day{font-size:clamp(58px,6.2vw,108px);margin-left:1.55em}
           .hero-word-night{font-size:clamp(120px,12.6vw,230px)}
           .hero-tail-night{font-size:clamp(58px,6.2vw,108px);margin-left:2.2em}
-          .hero-note{position:absolute;left:44%;bottom:150px;transform:rotate(-5deg)}
+          .hero-note{position:absolute;left:44%;bottom:236px;transform:rotate(-5deg)}
           .hero-note-day{position:absolute;left:100%;top:50%;margin-left:clamp(28px,3.4vw,72px);transform:translateY(-58%) rotate(-5deg);white-space:nowrap}
-          .hero-strip{position:absolute;left:0;right:0;bottom:0}
-          [data-mode="night"] .hero-strip{color:var(--color-cream)}
         }
       `}</style>
     </section>

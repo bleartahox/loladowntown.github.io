@@ -10,9 +10,9 @@ export async function GallerySection({ images, isDemo, instagram }: { images: Ga
   if (!images.length) return null;
 
   return (
-    <section aria-labelledby="gallery-title" className="section-pad relative bg-bg pb-[clamp(120px,14vw,240px)] text-fg max-md:pb-[clamp(36px,6svh,56px)]">
+    <section aria-labelledby="gallery-title" className="section-pad relative bg-bg text-fg">
       <div className="wrap">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 max-md:mb-5 max-md:gap-3 lg:mb-20">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 max-md:mb-5 max-md:gap-3 lg:mb-12">
           <h2 id="gallery-title" data-reveal className="t-editorial">
             {t("titleA")}
             <br />

@@ -15,7 +15,7 @@ export async function ReserveSection({ settings }: { settings: ReservationSettin
 
   return (
     <section id="reserve" aria-labelledby="reserve-title" className="scheme-yellow relative overflow-hidden bg-bg text-fg">
-      <div className="wrap grid-12 gap-y-12 py-[clamp(88px,11vw,180px)] max-md:gap-y-6 max-md:py-[clamp(40px,7svh,64px)] short:py-6">
+      <div className="wrap grid-12 gap-y-12 py-[clamp(64px,7vw,112px)] max-md:gap-y-6 max-md:py-[clamp(40px,7svh,64px)] short:py-6">
         <div className="col-span-12 lg:col-span-5">
           <h2 id="reserve-title" className="t-editorial" data-reveal>
             {t("titleA")}

@@ -12,7 +12,7 @@ export async function PlaceSection({ placeholder }: { placeholder?: string }) {
   return (
     <section aria-labelledby="place-title" className="section-pad relative bg-bg text-fg">
       <div className="wrap">
-        <Eyebrow className="mb-12 max-md:mb-5 lg:mb-20">{t("label")}</Eyebrow>
+        <Eyebrow className="mb-8 max-md:mb-5 lg:mb-12">{t("label")}</Eyebrow>
         <div className="grid-12 gap-y-10 max-md:gap-y-5">
           <div className="relative col-span-12 lg:col-span-8">
             <div data-reveal="mask">

@@ -14,7 +14,7 @@ export async function DrinksSection({ drinks, placeholder }: { drinks: MenuItem[
   const tc = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
 
-  const options: DrinkOption[] = drinks.slice(0, 4).map((d) => ({
+  const options: DrinkOption[] = drinks.slice(0, 8).map((d) => ({
     id: d.id,
     name: l(d.name, locale),
     description: d.description ? l(d.description, locale) : null,
@@ -38,11 +38,11 @@ export async function DrinksSection({ drinks, placeholder }: { drinks: MenuItem[
       <div aria-hidden="true" className="only-day absolute inset-y-0 left-0 w-full bg-blush md:w-[46%]" />
       <div aria-hidden="true" className="only-night absolute inset-y-0 left-0 w-full bg-espresso/60 md:w-[46%]" />
       <div className="wrap relative">
-        <Eyebrow className="mb-12 max-md:mb-5 lg:mb-16">{t("label")}</Eyebrow>
+        <Eyebrow className="mb-8 max-md:mb-5 lg:mb-10">{t("label")}</Eyebrow>
         <div data-draw aria-hidden="true" className="pointer-events-none absolute left-0 top-[64px] hidden w-[150px] md:block lg:w-[190px] xl:left-[4%]">
           <CocktailArt className="art-hover h-auto w-full" />
         </div>
-        <h2 id="drinks-title" data-reveal className="t-display mb-14 max-w-[16ch] max-md:mb-5 md:ml-[40%] lg:mb-20">
+        <h2 id="drinks-title" data-reveal className="t-display mb-10 max-w-[16ch] max-md:mb-5 md:ml-[40%] lg:mb-12">
           {t("titleA")}
           <br />
           <span className="font-serif font-normal not-italic">{t("titleB")}</span>

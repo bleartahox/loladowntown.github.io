@@ -27,7 +27,7 @@ export async function LocationSection({
 
   return (
     <section aria-labelledby="location-title" className={`section-pad relative bg-bg text-fg ${findUs ? "max-md:pt-5 short:pt-3" : ""}`}>
-      <div className="wrap grid-12 gap-y-14 max-md:gap-y-6">
+      <div className="wrap grid-12 gap-y-10 max-md:gap-y-6">
         <div className="col-span-12 lg:col-span-6">
           <H id="location-title" className="t-editorial" data-reveal>
             {t("titleA")}
@@ -38,7 +38,7 @@ export async function LocationSection({
             </em>
           </H>
 
-          <div className="mt-14 grid gap-10 max-md:mt-5 max-md:grid-cols-2 max-md:gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid gap-10 max-md:mt-5 max-md:grid-cols-2 max-md:gap-4 sm:grid-cols-2">
             <div>
               <p className="t-label mb-4 text-fg-2 max-md:mb-2">{t("address")}</p>
               <address className="font-serif text-[24px] not-italic leading-snug max-md:text-[17px]">
