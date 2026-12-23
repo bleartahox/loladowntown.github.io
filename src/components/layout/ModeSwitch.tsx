@@ -55,7 +55,7 @@ export function ModeSwitch({ compact = false, className = "" }: { compact?: bool
         onClick={() => setMode(value)}
         data-option={value}
         aria-label={value === "day" ? t("dayLong") : t("nightLong")}
-        className="mode-option relative z-[1] inline-flex h-9 items-center gap-1.5 px-2.5 transition-opacity duration-200"
+        className="mode-option relative z-[1] inline-flex h-9 max-md:h-11 max-md:min-w-11 max-md:justify-center items-center gap-1.5 px-2.5 transition-opacity duration-200"
       >
         {value === "day" ? <Sun className="h-[17px] w-[17px]" /> : <Moon className="h-[16px] w-[16px]" />}
         {!compact && (

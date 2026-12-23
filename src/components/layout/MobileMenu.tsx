@@ -143,7 +143,7 @@ export function MobileMenu({
               </dl>
               <div className="mt-6 flex items-center gap-5 max-md:mt-3">
                 <LangSwitch />
-                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="link-u text-[13px] font-semibold uppercase tracking-[0.14em]">
+                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="link-u inline-flex min-h-11 items-center text-[13px] font-semibold uppercase tracking-[0.14em]">
                   Instagram
                 </a>
               </div>

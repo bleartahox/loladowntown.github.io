@@ -24,14 +24,16 @@ export function RevealObserver() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          // Also reveal anything the visitor already scrolled past (a fast
+          // scroll or a jump can skip it between frames), so nothing stays hidden.
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             for (const el of watched.get(entry.target) ?? []) el.setAttribute("data-in", "");
             watched.delete(entry.target);
             observer.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.01 },
     );
     for (const el of els) {
       const rect = el.getBoundingClientRect();

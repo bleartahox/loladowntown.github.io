@@ -32,7 +32,7 @@ export async function EventsSection({ events, isDemo, instagram }: { events: Lol
     <section aria-labelledby="events-title" className="scheme-event section-pad relative overflow-hidden bg-bg text-fg">
       {/* oversized repeated typography */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-[5%] top-8 select-none whitespace-nowrap text-[clamp(120px,20vw,340px)] leading-none">
-        <span className="italic-display text-transparent [-webkit-text-stroke:1px_var(--color-border-soft)]">on? on? on?</span>
+        <span aria-hidden="true" className="italic-display text-transparent [-webkit-text-stroke:1px_var(--color-border-soft)]">on? on? on?</span>
       </div>
       <div className="wrap relative">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-8 max-md:mb-5 max-md:gap-3 short:mb-3 lg:mb-12">

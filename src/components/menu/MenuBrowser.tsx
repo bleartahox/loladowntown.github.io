@@ -239,10 +239,10 @@ export function MenuBrowser({ categories, items, isDemo }: { categories: MenuCat
               />
             )}
             <div className="min-w-0">
-            <div className="relative pb-5 pl-3">
-              {/* Faint ornament behind the title, like a printed menu's initial */}
-              <Ornament className="pointer-events-none absolute -left-3 -top-4 h-16 w-16 opacity-25 md:h-20 md:w-20" />
-              <h2 id={`h-${c.slug}`} className="relative font-serif text-[clamp(36px,3.6vw,52px)] leading-none max-md:text-[32px]">
+            <div className="flex items-center gap-3 pb-5">
+              {/* Small ornament beside the title, like a printed menu's mark */}
+              <Ornament className="pointer-events-none h-9 w-9 shrink-0 opacity-70 md:h-11 md:w-11" />
+              <h2 id={`h-${c.slug}`} className="font-serif text-[clamp(36px,3.6vw,52px)] leading-none max-md:text-[32px]">
                 {l(c.name, locale)}
               </h2>
             </div>

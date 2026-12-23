@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const tf = await getTranslations("contactForm");
   return (
     <div className="pt-[90px] max-md:pt-[72px] lg:pt-[110px]">
-      <div className="wrap grid-12 items-end gap-y-10 pt-10 max-md:gap-y-4 max-md:pt-4">
+      <div className="wrap grid-12 items-center gap-y-10 pt-10 max-md:gap-y-4 max-md:pt-4">
         <div className="col-span-8 md:col-span-6">
           <p className="t-label flex items-center gap-3">
             <Sprig className="sway h-7 w-7" />

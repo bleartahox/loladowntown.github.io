@@ -198,7 +198,15 @@ export function ReservationForm(props: ReservationFormProps) {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={(e) => {
+        // Only the Review step sends. Enter (or any submit) on steps 1–2 just moves on.
+        if (step < 2) {
+          e.preventDefault();
+          void next();
+          return;
+        }
+        void handleSubmit(onSubmit)(e);
+      }}
       noValidate
       data-dirty={isDirty ? "true" : "false"}
       className="grid gap-10"
@@ -227,7 +235,7 @@ export function ReservationForm(props: ReservationFormProps) {
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company
-          <input ref={honeypot} type="text" name="company" tabIndex={-1} autoComplete="off" defaultValue="" />
+          <input ref={honeypot} type="text" name="company" tabIndex={-1} autoComplete="off" defaultValue="" aria-hidden="true" />
         </label>
       </div>
 
@@ -381,11 +389,11 @@ export function ReservationForm(props: ReservationFormProps) {
           </button>
         )}
         {step < 2 ? (
-          <button type="button" className="btn" onClick={next} disabled={step === 0 && !times.length}>
+          <button key="next" type="button" className="btn" onClick={next} disabled={step === 0 && !times.length}>
             {t("next")}
           </button>
         ) : (
-          <button type="submit" className="btn" disabled={submitting} aria-busy={submitting}>
+          <button key="submit" type="submit" className="btn" disabled={submitting} aria-busy={submitting}>
             {submitting ? t("submitting") : t("submit")}
           </button>
         )}

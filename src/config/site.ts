@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/env";
 import type { BusinessSettings, OpeningHoursRow } from "@/types/content";
 
 /**
@@ -21,7 +22,7 @@ export const siteConfig = {
   shortName: "Lola",
   timezone: "Europe/Belgrade",
   defaultLocale: "sq" as const,
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: siteUrl(),
 
   /** Visual day/night theme rule (Prishtina local time). NOT business hours. */
   theme: {

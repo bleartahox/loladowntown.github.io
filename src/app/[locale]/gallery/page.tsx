@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getBusiness, getGallery } from "@/lib/data/public";
 import { GalleryView } from "@/components/gallery/gallery-view";
 import { Arrow } from "@/components/ui/Eyebrow";
-import { Star } from "@/components/brand/Ornaments";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/types/content";
 
@@ -28,7 +27,6 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
           {t("titleA")}
           <br />
           <em className="ml-[1em]">{t("titleB")}</em>
-          <Star className="twinkle absolute -left-1 bottom-[0.9em] h-6 w-6 text-lola max-md:-right-8 max-md:bottom-auto max-md:left-auto max-md:top-1 sm:h-8 sm:w-8" />
         </h1>
         <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">
           {business.instagramHandle} <Arrow />

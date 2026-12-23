@@ -43,7 +43,8 @@ export async function pageMetadata({
       description: resolvedDescription,
       url: `${base}/${locale}${path}`,
       locale: locale === "sq" ? "sq_XK" : "en_US",
-      ...(image ? { images: [{ url: image }] } : {}),
+      // Every page gets a share image: its own photo, else the site's default card
+      images: [image ? { url: image } : { url: `${base}/${locale}/opengraph-image`, width: 1200, height: 630, alt: "Lola Downtown, Prishtina: Lola by day, Lolita by night" }],
     },
     twitter: { card: "summary_large_image", title: resolvedTitle, description: resolvedDescription },
   };

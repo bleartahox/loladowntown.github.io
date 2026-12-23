@@ -22,14 +22,16 @@ function FlagAL() {
 
 /** United Kingdom: Union Jack. */
 function FlagGB() {
+  // Unique per instance: the flag shows in the button and in the list
+  const clip = `gb-clip-${useId().replace(/:/g, "")}`;
   return (
     <svg viewBox="0 0 60 30" aria-hidden="true" className="h-full w-full">
-      <clipPath id="gb-clip">
+      <clipPath id={clip}>
         <path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
       </clipPath>
       <path d="M0 0v30h60V0z" fill="#012169" />
       <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6" />
-      <path d="M0 0l60 30m0-30L0 30" clipPath="url(#gb-clip)" stroke="#C8102E" strokeWidth="4" />
+      <path d="M0 0l60 30m0-30L0 30" clipPath={`url(#${clip})`} stroke="#C8102E" strokeWidth="4" />
       <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
       <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
     </svg>

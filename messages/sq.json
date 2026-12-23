@@ -259,7 +259,7 @@
     "successEmail": "Të kemi dërguar edhe një kopje në email.",
     "successEmailFailed": "Nuk arritëm ta dërgojmë email-in, por kërkesa jote është ruajtur.",
     "demoTitle": "Modalitet demo: s'u dërgua asgjë.",
-    "demoBody": "Sistemi i rezervimeve nuk është i lidhur në këtë pamje, prandaj kërkesa jote NUK u dërgua. Për rezervim, na shkruaj në Instagram te {handle}.",
+    "demoBody": "Sistemi i rezervimeve nuk është i lidhur në këtë pamje, prandaj kërkesa jote NUK u dërgua. Për rezervim, na shkruaj në Instagram:",
     "errorTitle": "Diçka nuk shkoi.",
     "errorBody": "Kërkesa jote nuk u ruajt. Provo prapë pas pak ose na kontakto drejtpërdrejt.",
     "errorRate": "Shumë kërkesa. Prit disa minuta dhe provo prapë.",

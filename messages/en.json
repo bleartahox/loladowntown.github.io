@@ -259,7 +259,7 @@
     "successEmail": "We've also sent a copy to your email.",
     "successEmailFailed": "We couldn't send the confirmation email, but your request is saved.",
     "demoTitle": "Demo mode: nothing was sent.",
-    "demoBody": "The reservation system isn't connected in this preview, so your request was NOT submitted. To book, please message {handle} on Instagram.",
+    "demoBody": "The reservation system isn't connected in this preview, so your request was NOT submitted. To book, please message us on Instagram:",
     "errorTitle": "That didn't go through.",
     "errorBody": "Your request was not saved. Please try again in a moment or contact us directly.",
     "errorRate": "Too many requests. Please wait a few minutes and try again.",

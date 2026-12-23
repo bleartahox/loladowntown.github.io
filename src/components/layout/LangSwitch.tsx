@@ -37,7 +37,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
                   window.location.href = href + extra;
                 }
               }}
-              className={`inline-flex min-h-9 min-w-7 items-center justify-center uppercase ${current ? "" : "opacity-60 hover:opacity-100"}`}
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center uppercase ${current ? "" : "opacity-60 hover:opacity-100"}`}
             >
               {l}
             </a>
