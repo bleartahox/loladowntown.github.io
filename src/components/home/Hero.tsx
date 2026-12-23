@@ -145,7 +145,8 @@ export async function Hero({
           .hero-copy{padding-top:10px}
           .hero-copy h1{margin-top:10px}
           .hero-copy > .hero-in{margin-top:12px}
-          .hero-media{flex:1 1 0;min-height:0;height:auto;margin-top:14px}
+          /* Photo fills the rest of the screen, inset with breathing room like on desktop */
+          .hero-media{flex:1 1 0;min-height:0;height:auto;margin:20px clamp(32px,10vw,64px) clamp(28px,6svh,56px)}
           .hero-frame .frame{max-height:none}
           .hero-stamp{width:76px;font-size:15px;top:-16px}
           .hero-word-day{font-size:clamp(72px,21vw,104px)}

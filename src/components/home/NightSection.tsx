@@ -12,10 +12,10 @@ export async function NightSection({ placeholder }: { placeholder?: string }) {
       <div className="wrap section-pad relative">
         <div className="grid-12 items-center gap-y-14 max-md:gap-y-6">
           <div className="relative col-span-12 md:col-span-6 md:col-start-7 md:row-start-1 lg:col-span-5 lg:col-start-8">
-            <div data-reveal="arch" className="arch overflow-hidden">
+            <div data-reveal="arch" className="arch overflow-hidden max-md:ml-auto max-md:w-[60%]">
               <Photo className="aspect-[3/4] max-md:max-h-[30svh]" art="arch-night" alt={t("titleC")} sizes="(min-width:768px) 40vw, 100vw" placeholderLabel={placeholder} parallax />
             </div>
-            <span aria-hidden="true" className="t-hand absolute -left-4 top-[18%] -rotate-[8deg] bg-lola px-3 py-1 text-[28px] text-ink max-md:text-[22px]">
+            <span aria-hidden="true" className="t-hand absolute -left-4 top-[18%] -rotate-[8deg] max-md:left-[32%] bg-lola px-3 py-1 text-[28px] text-ink max-md:text-[22px]">
               {t("note")}
             </span>
             <div className="absolute -bottom-10 -left-[22%] hidden w-[46%] md:block" data-reveal style={{ ["--delay" as string]: "220ms" }}>
