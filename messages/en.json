@@ -393,5 +393,25 @@
     "lolita": "Illustration: Lolita, a woman in profile at night raising a cocktail under a crescent moon",
     "door": "Illustration of Lola’s yellow entrance with olive trees and café chairs",
     "poster": "Illustrated night poster: a saxophone on an electric-blue starburst"
+  },
+  "contactForm": {
+    "label": "Write to us",
+    "title": "Questions, plans, a hello.",
+    "intro": "Ask about a table for a group, an event or anything else. We reply by email.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! Your message was sent. We'll get back to you by email.",
+    "another": "Send another message",
+    "eName": "Enter your name (2–100 characters).",
+    "eEmail": "Enter a valid email address.",
+    "ePhone": "That phone number doesn't look right.",
+    "eMessage": "The message must be 10–2000 characters.",
+    "eRate": "Too many messages from this connection. Please try again in an hour.",
+    "eServer": "Your message couldn't be sent. Please try again later or message us on Instagram.",
+    "offline": "The contact form isn't connected yet, so messages can't be sent from here. Please message us on Instagram for now."
   }
 }

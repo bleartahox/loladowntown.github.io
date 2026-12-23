@@ -393,5 +393,25 @@
     "lolita": "Ilustrim: Lolita, një grua në profil natën që ngre një koktej nën hënën gjysmë",
     "door": "Ilustrim i hyrjes së verdhë të Lolës me ullinj dhe karrige kafeneje",
     "poster": "Poster i ilustruar i natës: një saksofon mbi një yll blu elektrik"
+  },
+  "contactForm": {
+    "label": "Na shkruaj",
+    "title": "Pyetje, plane, një përshëndetje.",
+    "intro": "Pyet për një tavolinë për grup, për një event apo për çdo gjë tjetër. Të përgjigjemi me email.",
+    "name": "Emri",
+    "email": "Email",
+    "phone": "Telefoni (opsional)",
+    "message": "Mesazhi",
+    "send": "Dërgo mesazhin",
+    "sending": "Po dërgohet…",
+    "sent": "Faleminderit! Mesazhi u dërgua. Do të të kthejmë përgjigje me email.",
+    "another": "Dërgo një mesazh tjetër",
+    "eName": "Shkruaj emrin (2–100 shkronja).",
+    "eEmail": "Shkruaj një email të vlefshëm.",
+    "ePhone": "Numri i telefonit nuk duket i saktë.",
+    "eMessage": "Mesazhi duhet të ketë 10–2000 shkronja.",
+    "eRate": "Shumë mesazhe nga kjo lidhje. Provo përsëri pas një ore.",
+    "eServer": "Mesazhi nuk u dërgua. Provo përsëri më vonë ose na shkruaj në Instagram.",
+    "offline": "Forma e kontaktit nuk është lidhur ende, prandaj mesazhet nuk mund të dërgohen nga këtu. Për tani na shkruaj në Instagram."
   }
 }

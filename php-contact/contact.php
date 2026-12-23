@@ -12,12 +12,8 @@ declare(strict_types=1);
 
 session_start();
 
-$configFile = __DIR__ . '/config.php';
-if (!is_file($configFile)) {
-    http_response_code(500);
-    exit('Mungon config.php: kopjo config.example.php si config.php dhe plotëso të dhënat.');
-}
-$config = require $configFile;
+require __DIR__ . '/lib.php';
+$config = contact_config();
 
 // ── Language (sq default, en via ?lang=en) ─────────────────────────────
 $lang = (($_GET['lang'] ?? $_POST['lang'] ?? 'sq') === 'en') ? 'en' : 'sq';
@@ -58,22 +54,6 @@ $T = [
     ],
 ][$lang];
 
-/** Escape for HTML output */
-function e(string $s): string
-{
-    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function db(array $c): PDO
-{
-    return new PDO(
-        "mysql:host={$c['db_host']};dbname={$c['db_name']};charset=utf8mb4",
-        $c['db_user'],
-        $c['db_pass'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]
-    );
-}
-
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
@@ -83,12 +63,7 @@ $old = ['name' => '', 'email' => '', 'phone' => '', 'message' => ''];
 $sent = isset($_GET['sent']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $old = [
-        'name'    => trim((string)($_POST['name'] ?? '')),
-        'email'   => trim((string)($_POST['email'] ?? '')),
-        'phone'   => trim((string)($_POST['phone'] ?? '')),
-        'message' => trim((string)($_POST['message'] ?? '')),
-    ];
+    $old = contact_clean($_POST);
 
     // 1. CSRF
     if (!hash_equals($_SESSION['csrf'], (string)($_POST['csrf'] ?? ''))) {
@@ -100,18 +75,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $isBot = ($_POST['website'] ?? '') !== '' || $startedAt === 0 || (time() - $startedAt) < 3;
 
     // 3. Validation
-    $len = fn(string $s) => mb_strlen($s, 'UTF-8');
-    if ($len($old['name']) < 2 || $len($old['name']) > 100) {
-        $errors['name'] = $T['e_name'];
-    }
-    if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || $len($old['email']) > 190) {
-        $errors['email'] = $T['e_email'];
-    }
-    if ($old['phone'] !== '' && !preg_match('/^\+?[0-9 ()\-]{6,25}$/', $old['phone'])) {
-        $errors['phone'] = $T['e_phone'];
-    }
-    if ($len($old['message']) < 10 || $len($old['message']) > 2000) {
-        $errors['message'] = $T['e_message'];
+    foreach (contact_validate($old) as $field => $_) {
+        $errors[$field] = $T['e_' . $field];
     }
 
     if (!$errors && $isBot) {
@@ -121,34 +86,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         try {
-            $pdo = db($config);
-            $ipHash = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $config['ip_salt']);
-
-            // 4. Rate limit: messages from this IP in the last hour
-            $q = $pdo->prepare('SELECT COUNT(*) FROM contact_messages WHERE ip_hash = ? AND created_at > NOW() - INTERVAL 1 HOUR');
-            $q->execute([$ipHash]);
-            if ((int)$q->fetchColumn() >= (int)$config['rate_limit_per_hour']) {
+            // 4–6. Rate limit, save to MySQL, optional email (lib.php)
+            if (contact_store($config, $old, $lang) === 'rate') {
                 $errors['form'] = $T['e_rate'];
             } else {
-                // 5. Save first, so a failed email never loses a message
-                $ins = $pdo->prepare('INSERT INTO contact_messages (name, email, phone, message, language, ip_hash) VALUES (?, ?, ?, ?, ?, ?)');
-                $ins->execute([$old['name'], $old['email'], $old['phone'] ?: null, $old['message'], $lang, $ipHash]);
-                $id = (int)$pdo->lastInsertId();
-
-                // 6. Optional email to Lola
-                if (!empty($config['notify_to'])) {
-                    $subject = '=?UTF-8?B?' . base64_encode('Mesazh i ri nga faqja: ' . $old['name']) . '?=';
-                    $body = "Emri: {$old['name']}\nEmail: {$old['email']}\nTelefoni: " . ($old['phone'] ?: '-') . "\n\n{$old['message']}\n";
-                    $headers = implode("\r\n", [
-                        'From: ' . $config['notify_from'],
-                        'Reply-To: ' . $old['email'],   // already validated, cannot inject headers
-                        'Content-Type: text/plain; charset=UTF-8',
-                    ]);
-                    if (@mail($config['notify_to'], $subject, $body, $headers)) {
-                        $pdo->prepare('UPDATE contact_messages SET email_sent = 1 WHERE id = ?')->execute([$id]);
-                    }
-                }
-
                 $_SESSION['csrf'] = bin2hex(random_bytes(32)); // one token per message
                 header('Location: ?sent=1&lang=' . $lang, true, 303);
                 exit;

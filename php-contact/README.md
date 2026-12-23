@@ -6,7 +6,9 @@ Formë e thjeshtë kontakti për Lola Downtown. Mesazhet ruhen në MySQL dhe, n�
 
 | Skedari | Çka bën |
 |---|---|
-| `contact.php` | Forma dhe gjithë logjika: kontrolli i fushave, ruajtja, emaili |
+| `contact.php` | Faqja PHP me formën (mund të hapet edhe vetë) |
+| `api.php` | Pika JSON ku dërgon forma e faqes kryesore (`/contact`, "Na shkruaj") |
+| `lib.php` | Logjika e përbashkët: kontrolli i fushave, ruajtja, emaili |
 | `style.css` | Pamja (ngjyrat e Lola-s) |
 | `schema.sql` | Krijon databazën `lola_downtown` dhe tabelën `contact_messages` |
 | `config.example.php` | Shembull konfigurimi. Kopjohet si `config.php` |
@@ -21,6 +23,18 @@ Formë e thjeshtë kontakti për Lola Downtown. Mesazhet ruhen në MySQL dhe, n�
    - Shqip: http://localhost/lola-contact/contact.php
    - Anglisht: http://localhost/lola-contact/contact.php?lang=en
 5. Mesazhet i sheh në phpMyAdmin → `lola_downtown` → `contact_messages`.
+
+## Forma në faqen kryesore (/contact)
+
+Faqja "Na gjej" (`/sq/contact`, `/en/contact`) ka seksionin **"Na shkruaj"**. Forma aty (`src/components/contact/ContactForm.tsx`) i dërgon mesazhet te `api.php` me JSON:
+
+1. Te `.env.local` (lokalisht) ose në server vendos adresën e `api.php`:
+   `NEXT_PUBLIC_CONTACT_ENDPOINT=http://localhost/lola-contact/api.php`
+   Pas ndryshimit rinise `npm run dev` (ose bëj build përsëri).
+2. Te `config.php`, në `allowed_origins`, shto adresën e faqes (p.sh. `http://localhost:3000`). `api.php` pranon vetëm kërkesa nga këto adresa.
+3. Nëse `NEXT_PUBLIC_CONTACT_ENDPOINT` është bosh (si tani në Vercel), forma shfaqet, por thotë qartë se mesazhet ende s'mund të dërgohen.
+
+`api.php` përgjigjet me: `200 {ok:true}`, `422` fusha të gabuara, `429` shumë mesazhe, `403` adresë e palejuar, `500` gabim serveri.
 
 ## Si funksionon (shkurt)
 
@@ -44,7 +58,8 @@ Funksioni `mail()` i PHP-së **nuk punon në XAMPP pa konfigurim** (Windows s'ka
 - Ngarko dosjen `php-contact/` në server, krijo `config.php` me të dhënat e vërteta të MySQL-it dhe ekzekuto `schema.sql` një herë.
 - Përdor një përdorues MySQL vetëm për këtë databazë, me fjalëkalim të fortë, jo `root`.
 - Ndrysho `ip_salt` në një tekst të gjatë të rastësishëm.
-- Nëse faqja kryesore (Next.js) është në të njëjtin server, Apache e dërgon `/contact.php` te PHP dhe pjesën tjetër te Next.js.
+- Nëse faqja kryesore (Next.js) është në të njëjtin server, Apache e dërgon `/php-contact/` te PHP dhe pjesën tjetër te Next.js.
+- Vendos `NEXT_PUBLIC_CONTACT_ENDPOINT` në adresën e vërtetë të `api.php` dhe shto adresën e faqes te `allowed_origins`.
 
 ## Provat që u bënë (23.12.2026)
 

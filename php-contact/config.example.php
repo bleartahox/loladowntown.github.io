@@ -17,6 +17,12 @@ return [
     // Random string used to hash visitor IPs (rate limiting without storing raw IPs)
     'ip_salt' => 'change-me-to-a-long-random-string',
 
+    // Websites allowed to send the form to api.php (exact address, no trailing slash)
+    'allowed_origins' => [
+        'http://localhost:3000',            // local Next.js (npm run dev)
+        // 'https://www.loladowntown.com',  // the live website, once it is on your server
+    ],
+
     // Max messages per IP per hour
     'rate_limit_per_hour' => 5,
 ];
