@@ -334,7 +334,7 @@
     padding: 0.55rem 0;
     text-align: left;
     line-height: 1.25;
-    opacity: 0.62;
+    opacity: 0.78;
     transition: opacity 200ms;
   }
   .cat-btn:hover {
@@ -342,6 +342,25 @@
   }
   .cat-btn.is-on {
     opacity: 1;
+    font-weight: 700;
+  }
+  /* Menu search: soft rounded field with an icon */
+  .menu-search {
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    border: 1px solid transparent;
+    color: var(--color-text);
+    transition: border-color 200ms, background-color 200ms;
+  }
+  .menu-search::placeholder {
+    color: var(--color-text-secondary);
+  }
+  .menu-search:focus-visible {
+    outline: none;
+    border-color: var(--color-text);
+    background: var(--color-background);
+  }
+  .menu-search::-webkit-search-cancel-button {
+    display: none;
   }
   @media (min-width: 768px) {
     .cat-btn {
@@ -1364,45 +1383,38 @@ html.intro-play .hero-media {
   display: none;
 }
 /* ═══ MENU PHOTOS ═══ */
+/* Printed-menu layout: the list on the left, one square photo on the right */
 @layer components {
   .menu-photo {
-    margin: 4px 0 18px;
-    aspect-ratio: 16 / 10;
+    margin: 4px 0 22px;
+    aspect-ratio: 4 / 3;
     max-height: 42svh;
     width: 100%;
     animation: menu-photo-in 700ms var(--ease-out-lola) both;
   }
-  .menu-photo.arch {
-    border-radius: 999px 999px 0 0 / 40% 40% 0 0;
-  }
   @media (min-width: 768px) and (max-width: 1023.98px) {
     .menu-photo {
-      aspect-ratio: 16 / 10;
-      max-width: 480px;
+      max-width: 520px;
     }
   }
   @media (min-width: 1024px) {
     .menu-has-photo {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(230px, 21vw, 320px);
-      column-gap: clamp(40px, 4.5vw, 80px);
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 440px);
+      column-gap: clamp(56px, 7vw, 120px);
       align-items: start;
     }
     .menu-has-photo .menu-photo {
       grid-column: 2;
       grid-row: 1;
-      margin: 8px 0 0;
-      aspect-ratio: 4 / 5;
+      margin: 0;
+      aspect-ratio: 1 / 1;
       max-height: none;
+      position: sticky;
+      top: 200px;
     }
-    .menu-has-photo.photo-left {
-      grid-template-columns: clamp(230px, 21vw, 320px) minmax(0, 1fr);
-    }
-    .menu-has-photo.photo-left .menu-photo {
+    .menu-has-photo > .min-w-0 {
       grid-column: 1;
-    }
-    .menu-has-photo.photo-left > .min-w-0 {
-      grid-column: 2;
       grid-row: 1;
     }
   }

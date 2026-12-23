@@ -12,12 +12,8 @@ export function Arrow() {
   return null;
 }
 
-export function DemoBadge({ label, className = "" }: { label: string; className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1 border border-current px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-[0.14em] ${className}`}
-    >
-      {label}
-    </span>
-  );
+/** "Example" badges are hidden at the owner's request; the demo banner and demo notes still say the content is a sample. */
+export function DemoBadge(_props: { label: string; className?: string }) {
+  return null;
 }
+

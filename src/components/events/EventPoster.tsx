@@ -55,9 +55,6 @@ export function EventPoster({
           </p>
         </div>
       </div>
-      {event.isDemo && (
-        <span className="placeholder-tag">{event.isDemo ? demoLabel : placeholderLabel}</span>
-      )}
     </div>
   );
 }

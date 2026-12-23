@@ -112,7 +112,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <MartiniOlive className="h-16 w-16" />
             </div>
           </div>
-          <ol className="col-span-12 md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
+          <ol className="col-span-12 md:col-span-6 md:col-start-7 md:row-start-2 md:self-center">
             {details.map((d) => (
               <li key={d} className="flex gap-6 py-5 font-serif text-[clamp(20px,1.8vw,26px)] max-md:py-2.5 max-md:text-[17px]">
                 {d}
@@ -120,7 +120,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
           </ol>
           <div className="col-span-12 grid-12 mt-6 max-md:mt-2 max-md:items-end md:contents">
-            <div className="col-span-6 md:col-span-5 md:row-span-2 md:row-start-2 md:self-start" data-reveal>
+            <div className="col-span-6 md:col-span-5 md:row-start-2 md:self-start" data-reveal>
               <Photo className="aspect-square" art="mosaic" alt={details[3] ?? ""} placeholderLabel={placeholder} sizes="40vw" />
             </div>
             <div className="col-span-6 mt-8 self-end max-md:mt-0 md:col-span-6 md:col-start-7 md:row-start-3 md:mt-0 md:self-start">

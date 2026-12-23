@@ -14,20 +14,33 @@ const LAYOUT = [
 ];
 const ASPECT = ["aspect-[4/3]", "aspect-[4/5]", "aspect-square", "aspect-[5/4]"];
 
-function DishGrid({ items, categories, locale, placeholder, demoLabel }: { items: MenuItem[]; categories: MenuCategory[]; locale: Locale; placeholder?: string; demoLabel: string }) {
+type SectionPhoto = { src: string; alt: Record<Locale, string> };
+const P = {
+  burrataSun: { src: "/images/food/burrata-sun.jpg", alt: { sq: "Burrata me shegë në një tavolinë me diell, pranë një martini", en: "Burrata with pomegranate on a sunny table, next to a martini" } },
+  pasta: { src: "/images/food/pasta-tongs.jpg", alt: { sq: "Pasta kremoze që shërbehet nga tigani në pjatë", en: "Creamy pasta served from the pan onto a plate" } },
+  burrataServed: { src: "/images/food/burrata-served.jpg", alt: { sq: "Dy pjata me burrata që shërbehen në tavolinë", en: "Two plates of burrata being served" } },
+  shrimpNight: { src: "/images/food/shrimp-martini-night.jpg", alt: { sq: "Një mysafire shijon një karkalec me martini nën dritë të ngrohtë", en: "A guest enjoying a shrimp with a martini in warm light" } },
+} satisfies Record<string, SectionPhoto>;
+
+/** Photos for the four tiles, by position: sunny ones first by day, the dark ones first by night. */
+const DAY_PHOTOS: SectionPhoto[] = [P.burrataSun, P.shrimpNight, P.pasta, P.burrataServed];
+const NIGHT_PHOTOS: SectionPhoto[] = [P.shrimpNight, P.burrataServed, P.pasta, P.burrataSun];
+
+function DishGrid({ items, photos, categories, locale, placeholder, demoLabel }: { items: MenuItem[]; photos: SectionPhoto[]; categories: MenuCategory[]; locale: Locale; placeholder?: string; demoLabel: string }) {
   return (
     <div className="grid-12 gap-y-14 max-md:gap-y-6">
       {items.slice(0, 4).map((item, i) => {
         const category = categories.find((c) => c.id === item.categoryId);
         const price = formatPrice(item.priceCents, locale);
+        const photo = photos[i];
         return (
           <article key={item.id} className={`${LAYOUT[i]} group`} data-reveal style={{ ["--delay" as string]: `${i * 90}ms` }}>
             <Link href={`/menu/item/${item.slug}`} className="block">
               <Photo
                 className={`${ASPECT[i]} max-md:aspect-[4/5]`}
-                src={item.imageUrl}
+                src={photo?.src ?? item.imageUrl}
                 art={item.imageArt ?? "food-flash"}
-                alt={l(item.name, locale)}
+                alt={photo ? photo.alt[locale] : l(item.name, locale)}
                 sizes="(min-width:768px) 45vw, 100vw"
                 placeholderLabel={placeholder}
                 zoom
@@ -92,11 +105,11 @@ export async function FoodSection({
 
         <div className="only-day">
           <p className="t-label mb-8 text-accent-text max-md:mb-3">{t("dayPick")}</p>
-          <DishGrid items={dayItems} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
+          <DishGrid items={dayItems} photos={DAY_PHOTOS} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
         </div>
         <div className="only-night">
           <p className="t-label mb-8 text-accent-text max-md:mb-3">{t("nightPick")}</p>
-          <DishGrid items={nightItems} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
+          <DishGrid items={nightItems} photos={NIGHT_PHOTOS} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
         </div>
 
         <div className="mt-16 flex justify-center max-md:mt-6 lg:mt-24">

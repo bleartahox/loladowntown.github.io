@@ -12,13 +12,18 @@ import { Photo } from "@/components/ui/Photo";
 /** One small hand-drawn ornament per category, cycled so neighbours never repeat. */
 const ORNAMENTS = [Sun, Sprig, Lemon, Shell, Leaf, Martini, WineGlass, Crescent];
 
-/** Mood photographs for a few categories only: day ones in the arch, night ones squared. */
-const CATEGORY_PHOTOS: Record<string, { src: string; alt: Record<Locale, string>; night?: boolean }> = {
+/** One photograph per category, shown beside the list (like a printed menu). */
+const CATEGORY_PHOTOS: Record<string, { src: string; alt: Record<Locale, string> }> = {
   breakfast: { src: "/images/menu/avocado-toast.jpg", alt: { sq: "Bukë e thekur me avokado dhe vezë të ziera", en: "Toast with avocado and poached eggs" } },
   brunch: { src: "/images/menu/french-toast.jpg", alt: { sq: "Bukë franceze me luleshtrydhe dhe boronica", en: "French toast with strawberries and blueberries" } },
-  tapas: { src: "/images/menu/night-table.jpg", alt: { sq: "Tavolinë me kafshata të vogla dhe kokteje", en: "A table of small bites and cocktails" }, night: true },
+  tapas: { src: "/images/menu/night-table.jpg", alt: { sq: "Tavolinë me kafshata të vogla dhe kokteje", en: "A table of small bites and cocktails" } },
+  "night-bites": { src: "/images/menu/mozzarella-sticks.jpg", alt: { sq: "Shkopinj mocarele të skuqur me salcë domatesh", en: "Fried mozzarella sticks with tomato dip" } },
+  sandwiches: { src: "/images/menu/toasted-sandwich.jpg", alt: { sq: "Sanduiç i thekur me djathë të shkrirë dhe perime", en: "A toasted sandwich with melted cheese and vegetables" } },
+  "street-food": { src: "/images/menu/tacos-board.jpg", alt: { sq: "Tako me mish të grirë, djathë, domate dhe salcë kosi në dërrasë druri", en: "Beef tacos with cheese, tomato and sour cream on a wooden board" } },
+  pasta: { src: "/images/menu/pasta-creamy.jpg", alt: { sq: "Fetuçine me salcë kremoze, spinaq dhe pulë në tigan", en: "Fettuccine in a creamy sauce with spinach and chicken in a pan" } },
+  salads: { src: "/images/menu/salad-mozzarella.jpg", alt: { sq: "Sallatë me mocarela, ullinj dhe domate qershi", en: "Salad with mozzarella, olives and cherry tomatoes" } },
   coffee: { src: "/images/menu/coffee-latte.jpg", alt: { sq: "Kafe me qumësht në diell", en: "A latte in the sun" } },
-  cocktails: { src: "/images/menu/coupes-night.jpg", alt: { sq: "Dy gota kokteji në dritë të ngrohtë", en: "Two coupe glasses in warm light" }, night: true },
+  cocktails: { src: "/images/menu/coupes-night.jpg", alt: { sq: "Dy gota kokteji në dritë të ngrohtë", en: "Two coupe glasses in warm light" } },
 };
 
 /** French toast belongs to brunch; while brunch is not on the menu it sits with desserts. */
@@ -114,21 +119,25 @@ export function MenuBrowser({ categories, items, isDemo }: { categories: MenuCat
               ))}
             </div>
           )}
-          <div className="relative min-w-[220px] flex-1">
+          <div className="relative ml-auto w-full min-w-[220px] max-w-[460px] flex-1 max-md:max-w-none">
             <label htmlFor="menu-search" className="sr-only">
               {t("search")}
             </label>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="M15.5 15.5 21 21" />
+            </svg>
             <input
               id="menu-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="input !min-h-10 !py-2 pr-10 !text-[16px]"
+              className="menu-search h-12 w-full rounded-full pl-12 pr-11 text-[16px]"
               autoComplete="off"
             />
             {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label={t("clear")} className="absolute right-0 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-[20px]">
+              <button type="button" onClick={() => setQuery("")} aria-label={t("clear")} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-[20px]">
                 ×
               </button>
             )}
@@ -148,13 +157,18 @@ export function MenuBrowser({ categories, items, isDemo }: { categories: MenuCat
               ))}
             </div>
           )}
-          <button type="button" onClick={() => window.print()} className="link-u hidden text-[12px] font-bold uppercase tracking-[0.14em] md:inline">
-            {t("print")}
+          <button type="button" onClick={() => window.print()} aria-label={t("print")} title={t("print")} className="hidden h-12 w-12 shrink-0 place-items-center rounded-full transition-colors hover:bg-fg/5 md:grid">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+              <path d="M7 8V3.5h10V8" />
+              <rect x="3" y="8" width="18" height="9" rx="2.5" />
+              <path d="M7 14h10v6.5H7z" />
+              <path d="M17.5 11h.01" strokeLinecap="round" strokeWidth="2.2" />
+            </svg>
           </button>
         </div>
         {!searching && (
           <nav aria-label={t("categories")} className="-mb-px">
-            <ul className="grid grid-cols-2 gap-x-5 pb-3 text-[13px] font-semibold uppercase tracking-[0.1em] min-[480px]:grid-cols-3 md:flex md:flex-wrap md:gap-x-6 md:gap-y-1">
+            <ul className="grid grid-cols-2 gap-x-5 pb-3 pt-1 text-[16px] min-[480px]:grid-cols-3 md:flex md:flex-wrap md:gap-x-10 md:gap-y-1 md:text-[18px]">
               <li>
                 <button type="button" aria-current={category === null ? "true" : undefined} onClick={() => selectCategory(null)} className={`cat-btn ${category === null ? "is-on" : ""}`}>
                   {t("all")}
@@ -209,32 +223,31 @@ export function MenuBrowser({ categories, items, isDemo }: { categories: MenuCat
         sections.map(({ category: c, items: list }) => {
           const Ornament = ORNAMENTS[Math.max(0, categories.indexOf(c)) % ORNAMENTS.length];
           const photo = photoFor(c.slug, sections);
-          // Alternate the photo's side from one illustrated category to the next
-          const left = photo ? sections.filter((x) => photoFor(x.category.slug, sections)).findIndex((x) => x.category.id === c.id) % 2 === 1 : false;
           return (
           <section
             key={c.id}
             id={`cat-${c.slug}`}
             aria-labelledby={`h-${c.slug}`}
-            className={`menu-category mt-14 ${c.highlight === "day" ? "hl-day" : c.highlight === "night" ? "hl-night" : ""} ${photo ? `menu-has-photo ${left ? "photo-left" : ""}` : ""}`}
+            className={`menu-category menu-has-photo mt-24 max-md:mt-16 ${c.highlight === "day" ? "hl-day" : c.highlight === "night" ? "hl-night" : ""}`}
           >
             {photo && (
               <Photo
                 src={photo.src}
                 alt={photo.alt[locale]}
-                sizes="(min-width: 1024px) 320px, 100vw"
-                className={`menu-photo no-print ${photo.night ? "" : "arch"}`}
+                sizes="(min-width: 1024px) 440px, 100vw"
+                className="menu-photo no-print"
               />
             )}
             <div className="min-w-0">
-            <div className="flex items-end justify-between gap-6 pb-1">
-              <h2 id={`h-${c.slug}`} className="font-serif text-[clamp(34px,4vw,56px)] leading-none max-md:text-[30px]">
+            <div className="relative pb-5 pl-3">
+              {/* Faint ornament behind the title, like a printed menu's initial */}
+              <Ornament className="pointer-events-none absolute -left-3 -top-4 h-16 w-16 opacity-25 md:h-20 md:w-20" />
+              <h2 id={`h-${c.slug}`} className="relative font-serif text-[clamp(36px,3.6vw,52px)] leading-none max-md:text-[32px]">
                 {l(c.name, locale)}
               </h2>
-              <Ornament className="mb-1 h-9 w-9 shrink-0 opacity-80 md:h-11 md:w-11" />
             </div>
-            {c.description && <p className="mt-3 text-fg-2">{l(c.description, locale)}</p>}
-            <ul className="mt-2 grid gap-x-16 md:grid-cols-2">
+            {c.description && <p className="mb-2 text-[17px] text-fg-2">{l(c.description, locale)}</p>}
+            <ul className="border-t border-line-soft">
               {list.map((item) => (
                 <MenuRow key={item.id} item={item} locale={locale} labels={{ unavailable: t("unavailable"), featured: t("featured"), demo: tc("demoBadge") }} tagLabel={(tag) => t(`tags.${tag}`)} />
               ))}
@@ -262,16 +275,16 @@ function MenuRow({
 }) {
   const price = formatPrice(item.priceCents, locale);
   return (
-    <li className={`menu-item py-5 ${item.available ? "" : "opacity-55"}`}>
+    <li className={`menu-item border-b border-line-soft py-7 max-md:py-6 ${item.available ? "" : "opacity-55"}`}>
       <Link href={`/menu/item/${item.slug}`} className="group block">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-[24px] leading-tight">
+          <h3 className="font-serif text-[28px] leading-tight max-md:text-[25px]">
             <span className="link-u">{l(item.name, locale)}</span>
           </h3>
-          <span className="shrink-0 text-[16px] font-semibold tabular-nums">{price ?? ""}</span>
+          <span className="shrink-0 text-[18px] font-semibold tabular-nums">{price ?? ""}</span>
         </div>
-        {item.description && <p className="mt-1 max-w-[48ch] text-[15px] text-fg-2">{l(item.description, locale)}</p>}
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]">
+        {item.description && <p className="mt-2 max-w-[50ch] text-[17px] leading-relaxed text-fg-2 max-md:text-[16px]">{l(item.description, locale)}</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em]">
           {item.featured && <span className="bg-lola px-1.5 py-0.5 text-ink">{labels.featured}</span>}
           {!item.available && <span className="border border-current px-1.5 py-0.5">{labels.unavailable}</span>}
           {item.dietaryTags.map((tag) => (
@@ -279,7 +292,6 @@ function MenuRow({
               {tagLabel(tag)}
             </span>
           ))}
-          {item.isDemo && <span className="text-fg-2">{labels.demo}</span>}
         </div>
       </Link>
     </li>

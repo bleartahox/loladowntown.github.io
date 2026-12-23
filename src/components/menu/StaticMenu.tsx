@@ -10,16 +10,16 @@ export function StaticMenu({ categories, items, locale }: { categories: MenuCate
         const list = items.filter((i) => i.categoryId === c.id);
         if (!list.length) return null;
         return (
-          <section key={c.id} id={`cat-${c.slug}`} className="menu-category mt-14">
-            <h2 className="pb-3 font-serif text-[clamp(34px,4vw,56px)] leading-none">{l(c.name, locale)}</h2>
-            <ul className="mt-2 grid gap-x-16 md:grid-cols-2">
+          <section key={c.id} id={`cat-${c.slug}`} className="menu-category mt-24 max-md:mt-16">
+            <h2 className="border-b border-line-soft pb-5 font-serif max-lg:max-w-none lg:max-w-[calc(100%-clamp(356px,38vw,560px))] text-[clamp(34px,4vw,56px)] leading-none">{l(c.name, locale)}</h2>
+            <ul className="max-w-[calc(100%-clamp(356px,38vw,560px))] max-lg:max-w-none">
               {list.map((item) => (
-                <li key={item.id} className="menu-item py-5">
+                <li key={item.id} className="menu-item border-b border-line-soft py-7 max-md:py-6">
                   <Link href={`/menu/item/${item.slug}`} className="flex items-baseline justify-between gap-3">
-                    <span className="font-serif text-[24px] leading-tight">{l(item.name, locale)}</span>
-                    <span className="font-semibold">{formatPrice(item.priceCents, locale) ?? ""}</span>
+                    <span className="font-serif text-[28px] leading-tight max-md:text-[25px]">{l(item.name, locale)}</span>
+                    <span className="text-[18px] font-semibold">{formatPrice(item.priceCents, locale) ?? ""}</span>
                   </Link>
-                  {item.description && <p className="mt-1 text-[15px] text-fg-2">{l(item.description, locale)}</p>}
+                  {item.description && <p className="mt-2 max-w-[50ch] text-[17px] leading-relaxed text-fg-2 max-md:text-[16px]">{l(item.description, locale)}</p>}
                 </li>
               ))}
             </ul>

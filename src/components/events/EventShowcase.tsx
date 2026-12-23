@@ -67,7 +67,6 @@ export function EventShowcase({
                     <span className="mt-2 block text-[14px] text-fg-2">
                       {e.category}
                       {e.performer ? ` · ${e.performer}` : ""}
-                      {e.isDemo && <span className="ml-2 border border-current px-1 text-[10px] font-bold uppercase tracking-[0.12em]">{labels.demo}</span>}
                     </span>
                   </span>
                   <span className="text-right text-[12px] font-bold uppercase tracking-[0.12em]">
@@ -93,7 +92,6 @@ export function EventShowcase({
                   <span className="italic-display mt-1 block text-[34px] leading-none tracking-[-0.02em] short:text-[28px]">{e.title}</span>
                   <span className="mt-1 block text-[13px] text-fg-2">
                     {e.statusLabel}
-                    {e.isDemo ? ` · ${labels.demo}` : ""}
                   </span>
                 </span>
                 <span aria-hidden="true" className="text-[26px] transition-transform duration-300 group-open:rotate-45">

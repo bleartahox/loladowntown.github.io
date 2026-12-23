@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { ModeSwitch } from "./ModeSwitch";
-import { LangSwitch } from "./LangSwitch";
+import { LangDropdown } from "./LangDropdown";
 import { MobileMenu } from "./MobileMenu";
 import { NAV_ITEMS } from "./nav-items";
 import type { HoursLine } from "./HoursList";
@@ -61,7 +61,7 @@ export function Header({ hours, instagramUrl }: { hours: HoursLine[]; instagramU
             <ModeSwitch compact />
           </span>
           <span className="hidden xl:block">
-            <LangSwitch />
+            <LangDropdown />
           </span>
           <Link href="/reservations" className={`btn btn-sm hidden lg:inline-flex ${pathname.startsWith("/reservations") ? "btn-ink" : ""}`}>
             {t("book")}

@@ -163,6 +163,7 @@ export const demoItems: MenuItem[] = [
     { sq: "Klasiku italian i pasdites.", en: "The Italian afternoon classic." },
     {
       featured: true,
+      imageUrl: "/images/cocktails/spritz-straw.jpg",
       imageArt: "cocktail-red",
       ingredients: { sq: "Aperitiv i hidhur, prosecco, sodë, portokall", en: "Bitter aperitif, prosecco, soda, orange" },
     },
@@ -174,6 +175,7 @@ export const demoItems: MenuItem[] = [
     { sq: "Pjesë të barabarta, pa kompromis.", en: "Equal parts, no compromise." },
     {
       featured: true,
+      imageUrl: "/images/cocktails/negroni.jpg",
       imageArt: "cocktail-red",
       ingredients: { sq: "Xhin, bitter, vermut i kuq", en: "Gin, bitter, sweet vermouth" },
     },
@@ -192,6 +194,7 @@ export const demoItems: MenuItem[] = [
     { sq: "Kur kafja dhe nata takohen.", en: "Where coffee meets the night." },
     {
       featured: true,
+      imageUrl: "/images/cocktails/espresso-martini.jpg",
       imageArt: "cocktail-pink",
       ingredients: { sq: "Vodka, liker kafeje, espresso", en: "Vodka, coffee liqueur, espresso" },
     },

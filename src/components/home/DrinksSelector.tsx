@@ -61,7 +61,7 @@ export function DrinksSelector({
         <p className="t-label mb-4 text-fg-2 max-md:mb-2" id="drinks-selector-label">
           {label}
         </p>
-        <ul aria-labelledby="drinks-selector-label" className="border-t border-line">
+        <ul aria-labelledby="drinks-selector-label">
           {drinks.map((d, i) => (
             <li key={d.id} className="border-b border-line-soft">
               <button
@@ -88,11 +88,6 @@ export function DrinksSelector({
                 <span className="t-label mr-2">{ingredientsLabel}</span>
                 {current.ingredients}
               </p>
-            )}
-            {current.isDemo && (
-              <span className="mt-3 inline-block border border-current px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-fg-2">
-                {demoLabel}
-              </span>
             )}
           </div>
         )}
