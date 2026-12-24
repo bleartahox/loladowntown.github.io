@@ -41,7 +41,7 @@ export async function PlaceSection({ placeholder }: { placeholder?: string }) {
               <span className="sr-only">{tc("opensNewTab")}</span>
             </a>
 
-            <figure className="mt-14 w-[72%] self-end max-md:hidden lg:mt-auto" data-reveal style={{ ["--delay" as string]: "200ms" }}>
+            <figure className="mt-14 w-[72%] self-end max-md:hidden lg:mt-auto lg:pt-14" data-reveal style={{ ["--delay" as string]: "200ms" }}>
               <Photo className="aspect-[3/4]" art="speaker" alt={t("detail")} sizes="(min-width:1024px) 22vw, 70vw" placeholderLabel={placeholder} zoom />
               <figcaption className="mt-3 flex items-center gap-2 text-[13px] text-fg-2">
                 <HandArrow className="h-5 w-10 -scale-x-100" /> {t("detail")}
