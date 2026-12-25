@@ -12,7 +12,7 @@ The full original brief and design decisions are summarised in README.md; conten
 - Last checks (2026-12-25, after the CMS): tsc OK; ESLint 0 errors, 17 warnings (same as before the CMS); Vitest 68/68; SQL/RLS checks pass; build 75/75 pages; Playwright 41 passed, 1 skipped.
 - Lighthouse (local, demo): home 86 mobile / 99 desktop performance; accessibility 97–100. Not re-run after the last two a11y fixes.
 - Live Supabase and Resend have never been tested.
-- 2026-12-22: code is on GitHub (public) at github.com/bleartahox/loladowntown.github.io, branch main. Vercel project blearta/lola-downtown (account bleartahox) is connected to it: every push to main deploys to https://lola-downtown.vercel.app. No env vars set on Vercel yet, so it runs in demo mode.
+- 2026-12-22: code is on GitHub (public) at github.com/bleartahox/loladowntown.github.io, branch main. Vercel project blearta/lola-downtown (account bleartahox) is connected to it: every push to main deploys to https://lola-downtown.vercel.app. Since 2026-12-25 Supabase is live: Vercel has NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY and RESERVATION_IP_SALT (production + preview); localhost uses the same project via .env.local. Public pages revalidate every 60s (src/app/[locale]/layout.tsx) so edits published from localhost also reach Vercel. NEXT_PUBLIC_SITE_URL and Resend are not set yet.
 
 ## Page CMS (2026-12-25)
 

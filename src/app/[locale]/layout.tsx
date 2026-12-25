@@ -23,6 +23,15 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+/**
+ * Every public page re-reads published CMS content at least once a minute.
+ * Publishing in the admin also revalidates at once, but only on the server
+ * that handled it: a change published from localhost (same database) would
+ * otherwise never reach the cached pages on Vercel. The lowest value across
+ * layout and page wins, so pages with their own `revalidate` keep working.
+ */
+export const revalidate = 60;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
