@@ -183,7 +183,6 @@
   "gallery": {
     "titleA": "Scenes",
     "titleB": "from Lola.",
-    "cta": "More good moments",
     "open": "Open image: {alt}",
     "dialog": "Photo viewer",
     "close": "Close",
@@ -288,7 +287,9 @@
     "address": "Address",
     "contact": "Contact",
     "mapNote": "Illustration, not to scale. Use Get Directions for navigation.",
-    "verify": "Number to be verified before launch"
+    "verify": "Number to be verified before launch",
+    "instagram": "Instagram",
+    "mapLabel": "lola."
   },
   "footer": {
     "explore": "Explore",
@@ -370,7 +371,8 @@
     ],
     "cta": "Book a Table",
     "duskNote": "golden hour",
-    "findUs": "Find the yellow door"
+    "findUs": "Find the yellow door",
+    "finalCta": "Book a Table"
   },
   "contact": {
     "label": "Find Us",
@@ -380,7 +382,37 @@
   "privacy": {
     "title": "Privacy Policy",
     "updated": "Last updated: {date}",
-    "draft": "Draft policy: to be reviewed by Lola Downtown before launch."
+    "draft": "Draft policy: to be reviewed by Lola Downtown before launch.",
+    "sections": [
+      {
+        "title": "Who we are",
+        "body": "Lola Downtown, Rr. Ali Pashë Tepelena, Prishtina, Kosovo, is responsible for data collected through this website."
+      },
+      {
+        "title": "What we collect",
+        "body": "When you request a table: your name, phone number, email, date, time, party size and any special requests you write. For spam protection we store a hash of your IP address, not the address itself."
+      },
+      {
+        "title": "Why",
+        "body": "Only to handle your table request: to confirm it, to contact you if something changes and to protect us from abuse. We don't sell it or use it for marketing."
+      },
+      {
+        "title": "How long",
+        "body": "Table requests are kept for up to 12 months after the reservation date, then deleted."
+      },
+      {
+        "title": "Who we share it with",
+        "body": "The providers that run this website: Supabase (database), Resend (email) and Vercel (hosting). They process data only on our instructions."
+      },
+      {
+        "title": "Browser preferences",
+        "body": "Your Lola/Lolita choice and language are stored in your browser. We use no advertising cookies or third-party trackers."
+      },
+      {
+        "title": "Your rights",
+        "body": "You can ask to access, correct or delete your data by messaging us on Instagram (@lola.downtown) or at the email address published by Lola."
+      }
+    ]
   },
   "notFound": {
     "title": "Wrong door.",
@@ -413,5 +445,23 @@
     "eRate": "Too many messages from this connection. Please try again in an hour.",
     "eServer": "Your message couldn't be sent. Please try again later or message us on Instagram.",
     "offline": "The contact form isn't connected yet, so messages can't be sent from here. Please message us on Instagram for now."
+  },
+  "homeEvents": {
+    "titleA": "What's",
+    "titleB": "on?",
+    "live": "live!",
+    "intro": "Live saxophone, DJ nights and evenings that go a little longer.",
+    "allEvents": "All events"
+  },
+  "homeGallery": {
+    "titleA": "Scenes",
+    "titleB": "from Lola.",
+    "cta": "More good moments"
+  },
+  "homeReserve": {
+    "titleA": "Let's make",
+    "titleB": "plans.",
+    "lineA": "A table for two.",
+    "lineB": "Or a few more."
   }
 }

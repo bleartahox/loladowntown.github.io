@@ -10,7 +10,8 @@ import { siteConfig } from "@/config/site";
 export function Logo({ className = "", title = "KING lola." }: { className?: string; title?: string }) {
   if (siteConfig.brand.logoSrc) {
     // The original mark, drawn as a mask so it takes the current text colour (ink by day, cream by night).
-    const url = `url(${siteConfig.brand.logoSrc})`;
+    // A logo uploaded in the dashboard arrives as --logo-url / --logo-aspect on <html> (see [locale]/layout.tsx).
+    const url = `var(--logo-url, url(${siteConfig.brand.logoSrc}))`;
     const height = /(^|\s)h-/.test(className) ? "" : "h-[1.4em]";
     return (
       <span
@@ -19,7 +20,7 @@ export function Logo({ className = "", title = "KING lola." }: { className?: str
         aria-hidden={title ? undefined : true}
         className={`inline-block bg-current align-middle ${height} ${className}`}
         style={{
-          aspectRatio: String(siteConfig.brand.logoAspect),
+          aspectRatio: `var(--logo-aspect, ${siteConfig.brand.logoAspect})`,
           maskImage: url,
           WebkitMaskImage: url,
           maskSize: "contain",

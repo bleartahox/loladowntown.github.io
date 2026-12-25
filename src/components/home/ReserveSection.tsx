@@ -7,6 +7,7 @@ import { bookingOptions } from "@/lib/reservations/options";
 /** The boldest colour moment: yellow, "Let's make plans." */
 export async function ReserveSection({ settings }: { settings: ReservationSettings }) {
   const t = await getTranslations("reserve");
+  const th = await getTranslations("homeReserve");
   const locale = (await getLocale()) as Locale;
   const { dates, slots } = bookingOptions(settings, locale);
   const guestLabels = Array.from({ length: settings.maxPartySize - settings.minPartySize + 1 }, (_, i) =>
@@ -18,14 +19,14 @@ export async function ReserveSection({ settings }: { settings: ReservationSettin
       <div className="wrap grid-12 gap-y-12 py-[clamp(64px,7vw,112px)] max-md:gap-y-6 max-md:py-[clamp(40px,7svh,64px)] short:py-6">
         <div className="col-span-12 lg:col-span-5">
           <h2 id="reserve-title" className="t-editorial" data-reveal>
-            {t("titleA")}
+            {th("titleA")}
             <br />
-            <em className="italic-display tracking-[-0.03em]">{t("titleB")}</em>
+            <em className="italic-display tracking-[-0.03em]">{th("titleB")}</em>
           </h2>
           <p className="mt-8 font-serif text-[clamp(22px,2vw,30px)] leading-tight max-md:mt-3 max-md:text-[19px]">
-            {t("lineA")}
+            {th("lineA")}
             <br />
-            <em>{t("lineB")}</em>
+            <em>{th("lineB")}</em>
           </p>
           <BistroTable className="mt-10 hidden h-24 w-32 lg:block" />
         </div>

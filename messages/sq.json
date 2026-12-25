@@ -183,7 +183,6 @@
   "gallery": {
     "titleA": "Skena",
     "titleB": "nga Lola.",
-    "cta": "Më shumë momente të mira",
     "open": "Hape foton: {alt}",
     "dialog": "Shikuesi i fotove",
     "close": "Mbylle",
@@ -288,7 +287,9 @@
     "address": "Adresa",
     "contact": "Kontakti",
     "mapNote": "Ilustrim, jo në shkallë. Për navigim përdor “Merr udhëzimet”.",
-    "verify": "Numri do të verifikohet para lansimit"
+    "verify": "Numri do të verifikohet para lansimit",
+    "instagram": "Instagram",
+    "mapLabel": "lola."
   },
   "footer": {
     "explore": "Eksploro",
@@ -370,7 +371,8 @@
     ],
     "cta": "Rezervo një tavolinë",
     "duskNote": "ora e artë",
-    "findUs": "Gjej derën e verdhë"
+    "findUs": "Gjej derën e verdhë",
+    "finalCta": "Rezervo një tavolinë"
   },
   "contact": {
     "label": "Na gjej",
@@ -380,7 +382,37 @@
   "privacy": {
     "title": "Politika e privatësisë",
     "updated": "Përditësuar më: {date}",
-    "draft": "Draft: do të rishikohet nga Lola Downtown para lansimit."
+    "draft": "Draft: do të rishikohet nga Lola Downtown para lansimit.",
+    "sections": [
+      {
+        "title": "Kush jemi",
+        "body": "Lola Downtown, Rr. Ali Pashë Tepelena, Prishtinë, Kosovë, është përgjegjëse për të dhënat e mbledhura përmes kësaj faqeje."
+      },
+      {
+        "title": "Çka mbledhim",
+        "body": "Kur kërkon një tavolinë: emrin, numrin e telefonit, email-in, datën, orën, numrin e personave dhe kërkesat e veçanta që na i shkruan vetë. Për mbrojtje nga spami ruajmë një hash të adresës IP, jo vetë adresën."
+      },
+      {
+        "title": "Pse",
+        "body": "Vetëm për ta trajtuar kërkesën tënde për tavolinë: për ta konfirmuar, për të të kontaktuar nëse diçka ndryshon dhe për të na mbrojtur nga abuzimi. Nuk i shesim dhe nuk i përdorim për marketing."
+      },
+      {
+        "title": "Sa gjatë",
+        "body": "Kërkesat për tavolinë i ruajmë deri në 12 muaj pas datës së rezervimit, pastaj i fshijmë."
+      },
+      {
+        "title": "Me kë i ndajmë",
+        "body": "Me ofruesit që e mbajnë faqen në punë: Supabase (baza e të dhënave), Resend (email-et) dhe Vercel (hostimi). Ata i përpunojnë të dhënat vetëm sipas udhëzimeve tona."
+      },
+      {
+        "title": "Preferencat në shfletues",
+        "body": "Ruajmë në shfletuesin tënd zgjedhjen Lola/Lolita dhe gjuhën. Nuk përdorim cookie reklamash apo gjurmues të palëve të treta."
+      },
+      {
+        "title": "Të drejtat e tua",
+        "body": "Mund të kërkosh qasje, korrigjim ose fshirje të të dhënave të tua duke na shkruar në Instagram (@lola.downtown) ose në adresën e email-it të publikuar nga Lola."
+      }
+    ]
   },
   "notFound": {
     "title": "Derë e gabuar.",
@@ -413,5 +445,23 @@
     "eRate": "Shumë mesazhe nga kjo lidhje. Provo përsëri pas një ore.",
     "eServer": "Mesazhi nuk u dërgua. Provo përsëri më vonë ose na shkruaj në Instagram.",
     "offline": "Forma e kontaktit nuk është lidhur ende, prandaj mesazhet nuk mund të dërgohen nga këtu. Për tani na shkruaj në Instagram."
+  },
+  "homeEvents": {
+    "titleA": "Çka",
+    "titleB": "ka?",
+    "live": "live!",
+    "intro": "Saksofon live, DJ dhe mbrëmje që zgjasin pak më shumë.",
+    "allEvents": "Të gjitha eventet"
+  },
+  "homeGallery": {
+    "titleA": "Skena",
+    "titleB": "nga Lola.",
+    "cta": "Më shumë momente të mira"
+  },
+  "homeReserve": {
+    "titleA": "Bëjmë",
+    "titleB": "plane?",
+    "lineA": "Një tavolinë për dy.",
+    "lineB": "Ose për pak më shumë."
   }
 }

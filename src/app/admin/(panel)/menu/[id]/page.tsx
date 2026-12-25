@@ -21,7 +21,7 @@ export default async function EditDish({ params, searchParams }: { params: Promi
 
   return (
     <>
-      <PageTitle title={isNew ? "New dish" : v.name_en} action={<Link href="/admin/menu" className="underline">← All dishes</Link>}>
+      <PageTitle title={isNew ? "New dish" : v.name_en} action={<Link href="/admin/menu" className="underline">All dishes</Link>}>
         Write in both languages. Only tick “allergens verified” when the kitchen has checked the list; otherwise guests see “ask our team”.
       </PageTitle>
       <Flash ok={sp.ok} error={sp.error} />

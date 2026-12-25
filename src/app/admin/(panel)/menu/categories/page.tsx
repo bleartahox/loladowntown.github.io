@@ -48,7 +48,7 @@ export default async function Categories({ searchParams }: { searchParams: Promi
   const { data } = await db.from("menu_categories").select("*").order("kind").order("sort_order");
   return (
     <>
-      <PageTitle title="Categories" action={<Link href="/admin/menu" className="underline">← Menu</Link>}>
+      <PageTitle title="Categories" action={<Link href="/admin/menu" className="underline">Menu</Link>}>
         Categories with no published dishes are hidden on the website automatically. “Highlight” decides whether a category is emphasised in Lola (day) or Lolita (night) mode; the full menu is always available.
       </PageTitle>
       <Flash ok={sp.ok} error={sp.error} />

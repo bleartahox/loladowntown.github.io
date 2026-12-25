@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { Photo } from "@/components/ui/Photo";
 import { Stamp } from "@/components/brand/Stamp";
 import { HandArrow } from "@/components/brand/Illustrations";
@@ -23,6 +24,9 @@ export async function Hero({
   placeholder?: string;
 }) {
   const t = await getTranslations("hero");
+  const cms = await getCms();
+  const day = cms.image("home.hero.day");
+  const night = cms.image("home.hero.night");
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="hero relative isolate overflow-hidden">
@@ -32,18 +36,18 @@ export async function Hero({
           <div className="swap swap-fade h-full">
             <Photo
               className="swap-day h-full"
-              src={heroDay}
+              src={day.src ?? heroDay}
               art="arch-day"
-              alt=""
+              alt={day.alt ?? ""}
               priority
               sizes="(min-width:1024px) 52vw, 100vw"
               placeholderLabel={placeholder}
             />
             <Photo
               className="swap-night h-full"
-              src={heroNight}
+              src={night.src ?? heroNight}
               art="arch-night"
-              alt=""
+              alt={night.alt ?? ""}
               sizes="(min-width:1024px) 52vw, 100vw"
               placeholderLabel={placeholder}
             />
@@ -86,12 +90,12 @@ export async function Hero({
 
             <div className="swap mt-7 lg:mt-9">
               <div className="swap-day relative flex flex-wrap items-center gap-x-7 gap-y-4 lg:w-fit">
-                <Link href="/menu" className="btn">
+                <CmsLink href={cms.href("home.hero.dayCta", "/menu")} className="btn">
                   {t("dayCta")} <Arrow />
-                </Link>
-                <Link href="/reservations" className="link-arrow">
+                </CmsLink>
+                <CmsLink href={cms.href("home.hero.dayCta2", "/reservations")} className="link-arrow">
                   {t("dayCta2")} <Arrow />
-                </Link>
+                </CmsLink>
                 {/* Day note sits in the gap beside the buttons, clear of the photo */}
                 <div className="hero-note-day pointer-events-none hidden lg:block" aria-hidden="true">
                   <span className="t-hand block text-[34px]">{t("dayNote")}</span>
@@ -99,12 +103,12 @@ export async function Hero({
                 </div>
               </div>
               <div className="swap-night flex flex-wrap items-center gap-x-7 gap-y-4">
-                <Link href="/menu?c=cocktails" className="btn">
+                <CmsLink href={cms.href("home.hero.nightCta", "/menu?c=cocktails")} className="btn">
                   {t("nightCta")} <Arrow />
-                </Link>
-                <Link href="/events" className="link-arrow">
+                </CmsLink>
+                <CmsLink href={cms.href("home.hero.nightCta2", "/events")} className="link-arrow">
                   {t("nightCta2")} <Arrow />
-                </Link>
+                </CmsLink>
               </div>
             </div>
           </div>

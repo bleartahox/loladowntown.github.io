@@ -133,7 +133,7 @@ export default async function ReservationsAdmin({ searchParams }: { searchParams
         </ul>
       )}
       <p className="mt-6 text-[14px] text-ink/60">
-        Booking times, blocked dates and guest limits are in <Link href="/admin/settings#booking" className="underline">Settings → Booking rules</Link>.
+        Booking times, blocked dates and guest limits are in <Link href="/admin/settings/booking" className="underline">Booking rules</Link>.
       </p>
     </>
   );

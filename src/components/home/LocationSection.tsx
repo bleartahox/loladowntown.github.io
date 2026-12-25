@@ -48,7 +48,7 @@ export async function LocationSection({
                 <br />
                 {business.addressCity}, {business.addressCountry}
               </address>
-              <p className={`t-label mb-3 mt-8 text-fg-2 max-md:mb-1 max-md:mt-4 ${findUs ? "short:hidden" : ""}`}>Instagram</p>
+              <p className={`t-label mb-3 mt-8 text-fg-2 max-md:mb-1 max-md:mt-4 ${findUs ? "short:hidden" : ""}`}>{t("instagram")}</p>
               <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-u font-serif text-[24px] max-md:text-[17px] ${findUs ? "short:hidden" : ""}`}>
                 {business.instagramHandle}
               </a>
@@ -92,7 +92,7 @@ export async function LocationSection({
         <figure className={`col-span-12 short:hidden lg:col-span-5 lg:col-start-8 ${findUs ? "max-md:hidden" : ""}`}>
           <div className="relative border border-line p-6 max-md:mx-auto max-md:max-w-[64%] max-md:p-3" data-draw>
             <StreetMap className="h-auto w-full" />
-            <span className="t-hand absolute right-[16%] top-[22%] -rotate-6 text-[28px] max-md:text-[20px]">lola.</span>
+            <span className="t-hand absolute right-[16%] top-[22%] -rotate-6 text-[28px] max-md:text-[20px]">{t("mapLabel")}</span>
           </div>
           <figcaption className="mt-3 text-[13px] text-fg-2 max-md:mt-2 max-md:text-center max-md:text-[12px]">{t("mapNote")}</figcaption>
         </figure>

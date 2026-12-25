@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,6 +15,9 @@ import { hoursLines } from "@/components/layout/HoursList";
 import { getBusiness, getOpeningHours, linkVisibility } from "@/lib/data/public";
 import { isDemoMode, siteUrl } from "@/lib/env";
 import { RestaurantJsonLd } from "@/components/seo/JsonLd";
+import { getCms, isPreview } from "@/lib/cms/public";
+import { PreviewBar } from "@/components/layout/PreviewBar";
+import type { NavHrefs } from "@/components/layout/nav-items";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -52,11 +55,22 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     getTranslations({ locale, namespace: "common" }),
   ]);
   const tn = await getTranslations({ locale, namespace: "nav" });
+  const [cms, preview] = await Promise.all([getCms(locale), isPreview()]);
+  const navHrefs: NavHrefs = {};
+  for (const key of ["menu", "place", "whatsOn", "gallery", "findUs", "book"] as const) {
+    const href = cms.href(`nav.${key}`, "");
+    if (href) navHrefs[key] = href;
+  }
+  // Logo uploaded in the dashboard: picked up by <Logo /> through CSS variables
+  const logo = cms.image("global.brand.logo");
+  const logoVars = logo.src
+    ? ({ "--logo-url": `url("${logo.src}")`, ...(logo.width && logo.height ? { "--logo-aspect": String(logo.width / logo.height) } : {}) } as CSSProperties)
+    : undefined;
   const lines = hoursLines(hours, t as never);
   const links = linkVisibility(business);
 
   return (
-    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+    <html lang={locale} className={fontVariables} style={logoVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
       </head>
@@ -66,13 +80,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </a>
         <NextIntlClientProvider>
           <Intro />
-          <Header hours={lines} instagramUrl={business.instagramUrl} />
+          <Header hours={lines} instagramUrl={business.instagramUrl} navHrefs={navHrefs} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           {isDemoMode() && <DemoBanner text={tc("demoBanner")} />}
-          <Footer business={business} hours={lines} showPhone={links.phone} phoneNeedsVerification={links.phoneNeedsVerification} showDelivery={links.delivery} />
-          <MobileBar />
+          <Footer business={business} hours={lines} showPhone={links.phone} phoneNeedsVerification={links.phoneNeedsVerification} showDelivery={links.delivery} navHrefs={navHrefs} />
+          <MobileBar navHrefs={navHrefs} />
+          {preview && <PreviewBar locale={locale} />}
           <RevealObserver />
         </NextIntlClientProvider>
         <div className="mode-sweep" aria-hidden="true" />

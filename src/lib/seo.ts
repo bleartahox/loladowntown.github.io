@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { siteUrl } from "@/lib/env";
 import { locales } from "@/i18n/routing";
 import type { Locale } from "@/types/content";
+import { getCms } from "@/lib/cms/public";
 
 /** Localized metadata with canonical + hreflang alternates. */
 export async function pageMetadata({
@@ -28,6 +29,12 @@ export async function pageMetadata({
   const resolvedTitle = title ?? (titleKey ? t(titleKey) : t("homeTitle"));
   const resolvedDescription = description ?? (descriptionKey ? t(descriptionKey) : t("homeDescription"));
   const base = siteUrl();
+  // Sharing image: the page's own photo, else one set in the dashboard (SEO / Brand assets), else the designed card
+  if (!image) {
+    const cms = await getCms(locale);
+    const page = path.split("/")[1] || "home";
+    image = cms.src(`seo.${page}`) ?? cms.src("global.brand.share");
+  }
   const languages: Record<string, string> = {};
   for (const l of locales) languages[l === "sq" ? "sq-XK" : "en"] = `${base}/${l}${path}`;
   languages["x-default"] = `${base}/sq${path}`;

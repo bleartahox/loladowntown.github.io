@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
 import { Logo } from "@/components/brand/Logo";
 import { ModeSwitch } from "./ModeSwitch";
 import { LangDropdown } from "./LangDropdown";
 import { MobileMenu } from "./MobileMenu";
-import { NAV_ITEMS } from "./nav-items";
+import { NAV_ITEMS, navHref, type NavHrefs } from "./nav-items";
 import type { HoursLine } from "./HoursList";
 
-export function Header({ hours, instagramUrl }: { hours: HoursLine[]; instagramUrl: string }) {
+export function Header({ hours, instagramUrl, navHrefs }: { hours: HoursLine[]; instagramUrl: string; navHrefs?: NavHrefs }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -37,16 +38,23 @@ export function Header({ hours, instagramUrl }: { hours: HoursLine[]; instagramU
         <nav aria-label={t("main")} className="hidden xl:block">
           <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const href = navHref(item.key, item.href, navHrefs);
+              const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className="link-u text-[13px] font-semibold uppercase tracking-[0.12em]"
-                  >
-                    {t(item.key)}
-                  </Link>
+                  {href === item.href ? (
+                    <Link
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      className="link-u text-[13px] font-semibold uppercase tracking-[0.12em]"
+                    >
+                      {t(item.key)}
+                    </Link>
+                  ) : (
+                    <CmsLink href={href} className="link-u text-[13px] font-semibold uppercase tracking-[0.12em]">
+                      {t(item.key)}
+                    </CmsLink>
+                  )}
                 </li>
               );
             })}
@@ -63,10 +71,10 @@ export function Header({ hours, instagramUrl }: { hours: HoursLine[]; instagramU
           <span className="hidden xl:block">
             <LangDropdown />
           </span>
-          <Link href="/reservations" className={`btn btn-sm hidden lg:inline-flex ${pathname.startsWith("/reservations") ? "btn-ink" : ""}`}>
+          <CmsLink href={navHref("book", "/reservations", navHrefs)} className={`btn btn-sm hidden lg:inline-flex ${pathname.startsWith(navHref("book", "/reservations", navHrefs)) ? "btn-ink" : ""}`}>
             {t("book")}
-          </Link>
-          <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} hours={hours} instagramUrl={instagramUrl} />
+          </CmsLink>
+          <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} hours={hours} instagramUrl={instagramUrl} navHrefs={navHrefs} />
         </div>
       </div>
       <style>{`

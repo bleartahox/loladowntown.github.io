@@ -9,10 +9,20 @@ The full original brief and design decisions are summarised in README.md; conten
 
 - The whole site is built: all pages in /sq (default) and /en, menu, events, gallery, 3-step reservations, protected admin dashboard, Supabase migrations with RLS, SEO, docs.
 - Runs in **demo mode** (no Supabase env): reservations answer honestly that they can't be sent; admin is locked.
-- Last checks all passed: tsc, eslint (0 errors, 12 warnings), vitest 28/28, build, Playwright 33 passed / 1 skipped.
+- Last checks (2026-12-25, after the CMS): tsc OK; ESLint 0 errors, 17 warnings (same as before the CMS); Vitest 68/68; SQL/RLS checks pass; build 75/75 pages; Playwright 41 passed, 1 skipped.
 - Lighthouse (local, demo): home 86 mobile / 99 desktop performance; accessibility 97–100. Not re-run after the last two a11y fixes.
 - Live Supabase and Resend have never been tested.
 - 2026-12-22: code is on GitHub (public) at github.com/bleartahox/loladowntown.github.io, branch main. Vercel project blearta/lola-downtown (account bleartahox) is connected to it: every push to main deploys to https://lola-downtown.vercel.app. No env vars set on Vercel yet, so it runs in demo mode.
+
+## Page CMS (2026-12-25)
+
+- Admin sidebar = Dashboard, Home, The Place, Menu, Events, Gallery, Reservations, Contact, Privacy Policy, Messages, Global settings (src/components/admin/nav.ts, collapsible AdminNav).
+- Content model: src/lib/cms/registry.ts (pages → sections → text/list/sections/link/image fields). Text fields ARE next-intl keys; messages/*.json stay the defaults. Overrides: cms_published (public) / cms_drafts / cms_revisions / media_assets (migration 20261225000000_cms.sql). Applied in src/i18n/request.ts (applyTextOverrides skips unsafe ICU); links/images via getCms() in components.
+- Home-only copies of shared keys: homeEvents.*, homeGallery.*, homeReserve.*, about.finalCta. Privacy text is privacy.sections in messages.
+- Preview = Draft Mode (/api/cms/preview, admin-checked) + PreviewBar. Publish = rpc cms_publish (one section, atomic) + revalidatePath("/", "layout").
+- Contact form → /api/contact → contact_messages (service role); Admin → Messages. php-contact/ is no longer used by the site.
+- Settings split: /admin/settings (business info, hours, holidays, QR), /admin/settings/booking, /admin/settings/social.
+- Not yet run against a live Supabase: admin CMS screens were type-checked, built and covered by unit + PGlite RLS tests only.
 
 ## Waiting on the owner
 

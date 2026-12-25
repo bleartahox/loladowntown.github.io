@@ -1,12 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { GalleryView } from "@/components/gallery/gallery-view";
 import { Arrow } from "@/components/ui/Eyebrow";
 import type { GalleryImage, Locale } from "@/types/content";
 
 export async function GallerySection({ images, isDemo, instagram }: { images: GalleryImage[]; isDemo: boolean; instagram: { handle: string; url: string } }) {
-  const t = await getTranslations("gallery");
+  const t = await getTranslations("homeGallery");
   const locale = (await getLocale()) as Locale;
+  const cms = await getCms(locale);
   if (!images.length) return null;
 
   return (
@@ -19,9 +21,9 @@ export async function GallerySection({ images, isDemo, instagram }: { images: Ga
             <em className="ml-[1.2em]">{t("titleB")}</em>
           </h2>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/gallery" className="link-arrow">
+            <CmsLink href={cms.href("home.gallery.cta", "/gallery")} className="link-arrow">
               {t("cta")} <Arrow />
-            </Link>
+            </CmsLink>
             <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="link-arrow">
               {instagram.handle} <Arrow />
             </a>

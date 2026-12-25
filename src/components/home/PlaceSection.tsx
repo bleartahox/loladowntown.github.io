@@ -3,11 +3,13 @@ import { Photo } from "@/components/ui/Photo";
 import { Arrow, Eyebrow } from "@/components/ui/Eyebrow";
 import { HandArrow } from "@/components/brand/Illustrations";
 import { directionsUrl } from "@/config/site";
+import { getCms } from "@/lib/cms/public";
 
 /** 01 / The Place: the yellow door as the strongest image. */
 export async function PlaceSection({ placeholder }: { placeholder?: string }) {
   const t = await getTranslations("place");
   const tc = await getTranslations("common");
+  const cms = await getCms();
 
   return (
     <section aria-labelledby="place-title" className="section-pad relative bg-bg text-fg">
@@ -17,8 +19,8 @@ export async function PlaceSection({ placeholder }: { placeholder?: string }) {
           <div className="relative col-span-12 lg:col-span-8">
             <div data-reveal="mask">
               <div className="swap swap-fade">
-                <Photo eager className="swap-day aspect-[4/3]" art="door-day" alt={t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
-                <Photo className="swap-night aspect-[4/3]" art="door-night" alt={t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
+                <Photo eager className="swap-day aspect-[4/3]" src={cms.src("home.place.day")} art="door-day" alt={cms.alt("home.place.day") ?? t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
+                <Photo className="swap-night aspect-[4/3]" src={cms.src("home.place.night")} art="door-night" alt={cms.alt("home.place.night") ?? t("titleB")} sizes="(min-width:1024px) 62vw, 100vw" placeholderLabel={placeholder} zoom />
               </div>
             </div>
             <div className="checker mt-3 h-[14px]" style={{ ["--sq" as string]: "7px" }} aria-hidden="true" />
@@ -42,7 +44,7 @@ export async function PlaceSection({ placeholder }: { placeholder?: string }) {
             </a>
 
             <figure className="mt-14 w-[72%] self-end max-md:hidden lg:mt-auto lg:pt-14" data-reveal style={{ ["--delay" as string]: "200ms" }}>
-              <Photo className="aspect-[3/4]" art="speaker" alt={t("detail")} sizes="(min-width:1024px) 22vw, 70vw" placeholderLabel={placeholder} zoom />
+              <Photo className="aspect-[3/4]" src={cms.src("home.place.detail")} art="speaker" alt={cms.alt("home.place.detail") ?? t("detail")} sizes="(min-width:1024px) 22vw, 70vw" placeholderLabel={placeholder} zoom />
               <figcaption className="mt-3 flex items-center gap-2 text-[13px] text-fg-2">
                 <HandArrow className="h-5 w-10 -scale-x-100" /> {t("detail")}
               </figcaption>

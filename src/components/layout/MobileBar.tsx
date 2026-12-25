@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { directionsUrl } from "@/config/site";
+import { navHref, type NavHrefs } from "./nav-items";
 
 /**
  * Subtle bottom action bar on small screens, shown after the hero.
  * Hidden while typing in a form, on the reservations page and when the
  * footer is visible, so it never obscures content or form completion.
  */
-export function MobileBar() {
+export function MobileBar({ navHrefs }: { navHrefs?: NavHrefs } = {}) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [pastHero, setPastHero] = useState(false);
@@ -52,7 +53,7 @@ export function MobileBar() {
     >
       <ul className="grid grid-cols-3 items-stretch text-[12px] font-bold uppercase tracking-[0.12em]">
         <li>
-          <Link href="/menu" className="flex h-14 items-center justify-center">
+          <Link href={navHref("menu", "/menu", navHrefs)} className="flex h-14 items-center justify-center">
             {t("menu")}
           </Link>
         </li>
@@ -62,7 +63,7 @@ export function MobileBar() {
           </a>
         </li>
         <li>
-          <Link href="/reservations" className="flex h-14 items-center justify-center bg-lola text-ink">
+          <Link href={navHref("book", "/reservations", navHrefs)} className="flex h-14 items-center justify-center bg-lola text-ink">
             {t("reserve")}
           </Link>
         </li>

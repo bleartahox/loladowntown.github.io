@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { EventShowcase } from "@/components/events/EventShowcase";
 import { toShowcase } from "@/components/events/event-view";
 import { Arrow } from "@/components/ui/Eyebrow";
@@ -24,8 +25,10 @@ export function EventsEmpty({ handle, url, a, b }: { handle: string; url: string
 /** What's on? The poster language: electric blue, yellow bursts, Bodoni italics. */
 export async function EventsSection({ events, isDemo, instagram }: { events: LolaEvent[]; isDemo: boolean; instagram: { handle: string; url: string } }) {
   const t = await getTranslations("events");
+  const th = await getTranslations("homeEvents");
   const tc = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
+  const cms = await getCms(locale);
   const showcase = await toShowcase(events.slice(0, 4), locale);
 
   return (
@@ -37,16 +40,16 @@ export async function EventsSection({ events, isDemo, instagram }: { events: Lol
       <div className="wrap relative">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-8 max-md:mb-5 max-md:gap-3 short:mb-3 lg:mb-12">
           <h2 id="events-title" data-reveal className="italic-display text-[clamp(72px,13vw,220px)] leading-[0.8] max-md:text-[clamp(52px,15vw,64px)] tracking-[-0.045em]">
-            {t("titleA")}
+            {th("titleA")}
             <br />
             <span className="relative ml-[0.6em] inline-block">
-              {t("titleB")}
+              {th("titleB")}
               <span aria-hidden="true" className="t-hand absolute -right-4 -top-2 translate-x-full -rotate-[10deg] whitespace-nowrap bg-poster-yellow px-2 text-[clamp(20px,2vw,30px)] not-italic text-poster-black">
-                {t("live")}
+                {th("live")}
               </span>
             </span>
           </h2>
-          <p className="t-body-lg max-w-[30ch] text-fg-2">{t("intro")}</p>
+          <p className="t-body-lg max-w-[30ch] text-fg-2">{th("intro")}</p>
         </div>
 
         {showcase.length > 0 ? (
@@ -59,9 +62,9 @@ export async function EventsSection({ events, isDemo, instagram }: { events: Lol
         )}
 
         <div className="mt-10 flex justify-end max-md:mt-4 short:mt-2">
-          <Link href="/events" className="link-arrow">
-            {t("allEvents")} <Arrow />
-          </Link>
+          <CmsLink href={cms.href("home.events.cta", "/events")} className="link-arrow">
+            {th("allEvents")} <Arrow />
+          </CmsLink>
         </div>
       </div>
     </section>

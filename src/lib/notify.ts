@@ -114,3 +114,39 @@ export async function notifyReservation(n: ReservationNotice): Promise<NotifyRes
   }
   return results;
 }
+
+export interface ContactNotice {
+  name: string;
+  email: string;
+  phone?: string | null;
+  message: string;
+  locale: Locale;
+}
+
+/**
+ * Tells the restaurant about a new contact message (CONTACT_NOTIFY_EMAIL,
+ * falling back to RESERVATION_NOTIFY_EMAIL). The message is already stored
+ * before this runs; email is a convenience and never throws.
+ */
+export async function notifyContact(n: ContactNotice): Promise<NotifyResult> {
+  const to = (process.env.CONTACT_NOTIFY_EMAIL || process.env.RESERVATION_NOTIFY_EMAIL || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!hasEmail() || !to.length) return { recipient: "restaurant", status: "skipped", error: "email not configured" };
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL!,
+      to,
+      replyTo: n.email,
+      subject: `New message from ${n.name}`,
+      html: `<h2 style="font-family:Georgia,serif">New message</h2>${table([
+        ["Name", n.name],
+        ["Email", n.email],
+        ...(n.phone ? ([["Phone", n.phone]] as [string, string][]) : []),
+        ["Language", n.locale.toUpperCase()],
+      ])}<p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap">${esc(n.message)}</p><p style="font-family:Arial,sans-serif">Read it in the dashboard: <a href="${siteUrl()}/admin/messages">${siteUrl()}/admin/messages</a></p>`,
+    });
+    return error ? { recipient: "restaurant", status: "failed", error: error.message } : { recipient: "restaurant", status: "sent", providerId: data?.id };
+  } catch (e) {
+    return { recipient: "restaurant", status: "failed", error: (e as Error).message };
+  }
+}

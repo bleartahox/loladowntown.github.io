@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { Photo } from "@/components/ui/Photo";
 import { Arrow, Eyebrow } from "@/components/ui/Eyebrow";
 import { DrinksSelector, type DrinkOption } from "./DrinksSelector";
@@ -13,6 +14,7 @@ export async function DrinksSection({ drinks, placeholder }: { drinks: MenuItem[
   const tm = await getTranslations("menu");
   const tc = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
+  const cms = await getCms(locale);
 
   const options: DrinkOption[] = drinks.slice(0, 8).map((d) => ({
     id: d.id,
@@ -58,16 +60,16 @@ export async function DrinksSection({ drinks, placeholder }: { drinks: MenuItem[
           />
         ) : (
           <div className="grid-12">
-            <Photo className="col-span-12 aspect-[3/4] md:col-span-5" art="cocktail-pink" alt="" placeholderLabel={placeholder} />
+            <Photo className="col-span-12 aspect-[3/4] md:col-span-5" src={cms.src("home.drinks.fallback")} art="cocktail-pink" alt={cms.alt("home.drinks.fallback") ?? ""} placeholderLabel={placeholder} />
           </div>
         )}
 
         <div className="mt-12 grid-12 max-md:mt-5">
           <div className="col-span-12 md:col-span-6 md:col-start-7">
             <p className="t-body-lg max-w-[34ch] font-serif text-[24px] italic leading-snug max-md:text-[18px]">{t("body")}</p>
-            <Link href="/menu?c=cocktails" className="btn mt-8 max-md:mt-4">
+            <CmsLink href={cms.href("home.drinks.cta", "/menu?c=cocktails")} className="btn mt-8 max-md:mt-4">
               {t("cta")} <Arrow />
-            </Link>
+            </CmsLink>
           </div>
         </div>
       </div>

@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms, type CmsView } from "@/lib/cms/public";
 import { Photo } from "@/components/ui/Photo";
 import { Arrow, DemoBadge, Eyebrow } from "@/components/ui/Eyebrow";
 import { Fork } from "@/components/brand/Illustrations";
@@ -22,9 +24,23 @@ const P = {
   shrimpNight: { src: "/images/food/shrimp-martini-night.jpg", alt: { sq: "Një mysafire shijon një karkalec me martini nën dritë të ngrohtë", en: "A guest enjoying a shrimp with a martini in warm light" } },
 } satisfies Record<string, SectionPhoto>;
 
+/** The four section photos, replaceable in the dashboard (Home → The Food → Photo 1–4). */
+function sectionPhotos(cms: CmsView): Record<keyof typeof P, SectionPhoto> {
+  const slot = (id: string, base: SectionPhoto): SectionPhoto => {
+    const img = cms.image(id);
+    return { src: img.src ?? base.src, alt: img.alt ? { sq: img.alt, en: img.alt } : base.alt };
+  };
+  return {
+    burrataSun: slot("home.food.photo1", P.burrataSun),
+    pasta: slot("home.food.photo2", P.pasta),
+    burrataServed: slot("home.food.photo3", P.burrataServed),
+    shrimpNight: slot("home.food.photo4", P.shrimpNight),
+  };
+}
+
 /** Photos for the four tiles, by position: sunny ones first by day, the dark ones first by night. */
-const DAY_PHOTOS: SectionPhoto[] = [P.burrataSun, P.shrimpNight, P.pasta, P.burrataServed];
-const NIGHT_PHOTOS: SectionPhoto[] = [P.shrimpNight, P.burrataServed, P.pasta, P.burrataSun];
+const dayPhotos = (p: Record<keyof typeof P, SectionPhoto>) => [p.burrataSun, p.shrimpNight, p.pasta, p.burrataServed];
+const nightPhotos = (p: Record<keyof typeof P, SectionPhoto>) => [p.shrimpNight, p.burrataServed, p.pasta, p.burrataSun];
 
 function DishGrid({ items, photos, categories, locale, placeholder, demoLabel }: { items: MenuItem[]; photos: SectionPhoto[]; categories: MenuCategory[]; locale: Locale; placeholder?: string; demoLabel: string }) {
   return (
@@ -81,6 +97,8 @@ export async function FoodSection({
   const t = await getTranslations("food");
   const tc = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
+  const cms = await getCms(locale);
+  const photos = sectionPhotos(cms);
 
   return (
     <section aria-labelledby="food-title" className="section-pad relative bg-bg text-fg">
@@ -105,17 +123,17 @@ export async function FoodSection({
 
         <div className="only-day">
           <p className="t-label mb-8 text-accent-text max-md:mb-3">{t("dayPick")}</p>
-          <DishGrid items={dayItems} photos={DAY_PHOTOS} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
+          <DishGrid items={dayItems} photos={dayPhotos(photos)} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
         </div>
         <div className="only-night">
           <p className="t-label mb-8 text-accent-text max-md:mb-3">{t("nightPick")}</p>
-          <DishGrid items={nightItems} photos={NIGHT_PHOTOS} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
+          <DishGrid items={nightItems} photos={nightPhotos(photos)} categories={categories} locale={locale} placeholder={placeholder} demoLabel={tc("demoBadge")} />
         </div>
 
         <div className="mt-10 flex justify-center max-md:mt-6 lg:mt-14">
-          <Link href="/menu" className="btn">
+          <CmsLink href={cms.href("home.food.cta", "/menu")} className="btn">
             {t("cta")} <Arrow />
-          </Link>
+          </CmsLink>
         </div>
       </div>
     </section>

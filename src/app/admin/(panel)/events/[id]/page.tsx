@@ -35,14 +35,14 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
 
   return (
     <>
-      <PageTitle title={isNew ? "New event" : v.title_en} action={<Link href="/admin/events" className="underline">← All events</Link>}>
+      <PageTitle title={isNew ? "New event" : v.title_en} action={<Link href="/admin/events" className="underline">All events</Link>}>
         Times are Prishtina time. Upload the event poster or a photo of the performer. Only publish when the details are confirmed.
       </PageTitle>
       <Flash ok={sp.ok} error={sp.error} />
       {!isNew && v.published && (
         <p className="mb-6">
           <a href={`/sq/events/${v.slug}`} target="_blank" rel="noopener noreferrer" className="underline">
-            View on the website ↗︎
+            View on the website
           </a>
         </p>
       )}

@@ -1,17 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { Photo } from "@/components/ui/Photo";
 import { Arrow } from "@/components/ui/Eyebrow";
+import { getCms } from "@/lib/cms/public";
 
 /** Lola, to go. Only rendered when the delivery link is verified (or in demo preview). */
 export async function TakeawaySection({ deliveryUrl, placeholder }: { deliveryUrl: string; needsVerification: boolean; placeholder?: string }) {
   const t = await getTranslations("takeaway");
   const tc = await getTranslations("common");
+  const cms = await getCms();
 
   return (
     <section aria-labelledby="takeaway-title" className="grain relative overflow-hidden bg-[#ece2d0] text-ink" data-mode="day">
       <div className="wrap grid-12 items-center gap-y-12 py-[clamp(64px,7vw,112px)] max-md:gap-y-7 max-md:py-[clamp(40px,7svh,64px)] short:gap-y-5 short:py-7">
         <div className="col-span-12 md:col-span-5 md:col-start-2" data-reveal="mask">
-          <Photo eager className="aspect-[3/4]" art="takeaway" alt={t("kicker")} sizes="(min-width:768px) 40vw, 100vw" placeholderLabel={placeholder} />
+          <Photo eager className="aspect-[3/4]" src={cms.src("home.takeaway.photo")} art="takeaway" alt={cms.alt("home.takeaway.photo") ?? t("kicker")} sizes="(min-width:768px) 40vw, 100vw" placeholderLabel={placeholder} />
         </div>
         <div className="col-span-12 md:col-span-5 md:col-start-8">
           <p className="t-hand -rotate-[4deg] text-[34px] short:text-[26px]">{t("kicker")}</p>

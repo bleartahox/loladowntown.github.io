@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/auth";
 import { ALLERGENS, DIETARY_TAGS } from "@/types/content";
 import { isDateString, isTimeString, zonedTimeToUtc } from "@/lib/time";
+import { uploadMedia } from "@/lib/admin/media";
 
 /* ─────────────────────────────────────────────────────────────
  * Every action starts with requireAdmin() (server-side check),
@@ -46,17 +47,11 @@ function priceToCents(raw: string): number | null | "invalid" {
   return Math.round(n * 100);
 }
 
-const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-async function uploadImage(file: FormDataEntryValue | null, folder: string): Promise<string | null> {
+/** Uploads go through the shared helper: file-type check, media library record. */
+async function uploadImage(file: FormDataEntryValue | null, folder: string, dims?: { width?: number; height?: number }): Promise<string | null> {
   if (!(file instanceof File) || file.size === 0) return null;
-  if (!IMAGE_TYPES.includes(file.type)) throw new Error("Please upload a JPG, PNG, WebP or AVIF image.");
-  if (file.size > 8 * 1024 * 1024) throw new Error("Images must be under 8 MB.");
-  const { db } = await requireAdmin();
-  const ext = file.type.split("/")[1].replace("jpeg", "jpg");
-  const path = `${folder}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-  const { error } = await db.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
-  if (error) throw new Error(`Upload failed: ${error.message}`);
-  return db.storage.from("media").getPublicUrl(path).data.publicUrl;
+  const { db, user } = await requireAdmin();
+  return (await uploadMedia(db, user.id, file, folder, dims)).url;
 }
 
 /* ── Auth ─────────────────────────────────────────────────── */
@@ -298,7 +293,7 @@ export async function addGalleryImage(fd: FormData) {
   const height = int(fd, "height");
   let src: string | null = null;
   try {
-    src = await uploadImage(fd.get("file"), "gallery");
+    src = await uploadImage(fd.get("file"), "gallery", { width, height });
   } catch (e) {
     failed("/admin/gallery", (e as Error).message);
   }
@@ -327,9 +322,20 @@ export async function updateGalleryImage(fd: FormData) {
   const altSq = str(fd, "alt_sq");
   const altEn = str(fd, "alt_en");
   if (altSq.length < 3 || altEn.length < 3) failed("/admin/gallery", "Alt text is required in both languages.");
+  // Optional replacement photo (the old file stays in the media library)
+  let replacement: { src: string; width: number; height: number } | null = null;
+  try {
+    const width = int(fd, "width");
+    const height = int(fd, "height");
+    const src = await uploadImage(fd.get("file"), "gallery", { width, height });
+    if (src) replacement = { src, width: width > 0 ? width : 1600, height: height > 0 ? height : 1200 };
+  } catch (e) {
+    failed("/admin/gallery", (e as Error).message);
+  }
   const { error } = await db
     .from("gallery_images")
     .update({
+      ...(replacement ?? {}),
       alt_sq: altSq,
       alt_en: altEn,
       caption_sq: opt(fd, "caption_sq"),
@@ -347,12 +353,10 @@ export async function updateGalleryImage(fd: FormData) {
 export async function deleteGalleryImage(fd: FormData) {
   const { db } = await requireAdmin();
   const id = str(fd, "id");
-  const { data } = await db.from("gallery_images").select("src").eq("id", id).single();
   const { error } = await db.from("gallery_images").delete().eq("id", id);
   if (error) failed("/admin/gallery", error.message);
-  const marker = "/storage/v1/object/public/media/";
-  if (data?.src?.includes(marker)) await db.storage.from("media").remove([data.src.split(marker)[1]]);
-  done("/admin/gallery", "Photo deleted");
+  // The file itself stays in Storage / the media library so it can be used again.
+  done("/admin/gallery", "Photo removed from the gallery");
 }
 
 /* ── Settings ─────────────────────────────────────────────── */
@@ -360,17 +364,9 @@ export async function saveBusiness(fd: FormData) {
   const { db } = await requireAdmin();
   const https = (v: string | null) => (v && !/^https:\/\//.test(v) ? "invalid" : v);
   const maps = https(opt(fd, "maps_url"));
-  const ig = https(opt(fd, "instagram_url"));
   const delivery = https(opt(fd, "delivery_url"));
-  if (maps === "invalid" || ig === "invalid" || delivery === "invalid" || !maps || !ig) failed("/admin/settings", "Links must start with https://");
-  let heroDay = opt(fd, "hero_day_image");
-  let heroNight = opt(fd, "hero_night_image");
-  try {
-    heroDay = (await uploadImage(fd.get("hero_day_file"), "hero")) ?? heroDay;
-    heroNight = (await uploadImage(fd.get("hero_night_file"), "hero")) ?? heroNight;
-  } catch (e) {
-    failed("/admin/settings", (e as Error).message);
-  }
+  if (maps === "invalid" || delivery === "invalid" || !maps) failed("/admin/settings", "Links must start with https://");
+  // Instagram lives on Social media; hero photos on Home → Hero (CMS).
   const { error } = await db
     .from("business_settings")
     .update({
@@ -381,16 +377,26 @@ export async function saveBusiness(fd: FormData) {
       address_city: str(fd, "address_city"),
       address_country: str(fd, "address_country"),
       maps_url: maps,
-      instagram_url: ig,
-      instagram_handle: str(fd, "instagram_handle"),
       delivery_url: delivery,
       delivery_verified: bool(fd, "delivery_verified"),
-      hero_day_image: heroDay,
-      hero_night_image: heroNight,
     })
     .eq("id", 1);
   if (error) failed("/admin/settings", error.message);
   done("/admin/settings", "Business details saved");
+}
+
+export async function saveSocial(fd: FormData) {
+  const { db } = await requireAdmin();
+  const url = str(fd, "instagram_url");
+  const handle = str(fd, "instagram_handle");
+  if (!/^https:\/\/[^\s"'<>]+$/.test(url)) failed("/admin/settings/social", "The Instagram link must start with https://");
+  if (!/^@?[A-Za-z0-9._]{1,30}$/.test(handle)) failed("/admin/settings/social", "Use the Instagram handle, e.g. @lola.downtown");
+  const { error } = await db
+    .from("business_settings")
+    .update({ instagram_url: url, instagram_handle: handle.startsWith("@") ? handle : `@${handle}` })
+    .eq("id", 1);
+  if (error) failed("/admin/settings/social", error.message);
+  done("/admin/settings/social", "Social media saved");
 }
 
 export async function saveOpeningHours(fd: FormData) {
@@ -441,13 +447,13 @@ export async function saveBookingRules(fd: FormData) {
       const start = str(fd, `w${d}_${slot}_start`);
       const end = str(fd, `w${d}_${slot}_end`);
       if (!start && !end) continue;
-      if (!isTimeString(start) || !isTimeString(end) || end <= start) failed("/admin/settings#booking", "Each booking window needs a start and a later end time (same day).");
+      if (!isTimeString(start) || !isTimeString(end) || end <= start) failed("/admin/settings/booking", "Each booking window needs a start and a later end time (same day).");
       windows.push({ weekday: d, start, end });
     }
   }
   const min = int(fd, "min_party_size", 1);
   const max = int(fd, "max_party_size", 10);
-  if (min < 1 || max < min || max > 100) failed("/admin/settings#booking", "Check the guest limits.");
+  if (min < 1 || max < min || max > 100) failed("/admin/settings/booking", "Check the guest limits.");
   const { error } = await db
     .from("reservation_settings")
     .update({
@@ -460,35 +466,21 @@ export async function saveBookingRules(fd: FormData) {
       windows,
     })
     .eq("id", 1);
-  if (error) failed("/admin/settings#booking", error.message);
-  done("/admin/settings#booking", "Booking rules saved");
+  if (error) failed("/admin/settings/booking", error.message);
+  done("/admin/settings/booking", "Booking rules saved");
 }
 
 export async function addBlockedDate(fd: FormData) {
   const { db } = await requireAdmin();
   const date = str(fd, "date");
-  if (!isDateString(date)) failed("/admin/settings#blocked", "Choose a date.");
+  if (!isDateString(date)) failed("/admin/settings/booking#blocked", "Choose a date.");
   const { error } = await db.from("blocked_dates").upsert({ date, reason: opt(fd, "reason") }, { onConflict: "date" });
-  if (error) failed("/admin/settings#blocked", error.message);
-  done("/admin/settings#blocked", "Date blocked for online requests");
+  if (error) failed("/admin/settings/booking#blocked", error.message);
+  done("/admin/settings/booking#blocked", "Date blocked for online requests");
 }
 
 export async function deleteBlockedDate(fd: FormData) {
   const { db } = await requireAdmin();
   await db.from("blocked_dates").delete().eq("id", str(fd, "id"));
-  done("/admin/settings#blocked", "Date unblocked");
-}
-
-export async function saveContentSection(fd: FormData) {
-  const { db } = await requireAdmin();
-  const key = str(fd, "key");
-  if (!/^[a-z0-9_.-]+$/.test(key)) failed("/admin/settings#content", "Invalid key");
-  const valueSq = str(fd, "value_sq");
-  const valueEn = str(fd, "value_en");
-  const { error } =
-    !valueSq && !valueEn
-      ? await db.from("content_sections").delete().eq("key", key)
-      : await db.from("content_sections").upsert({ key, value_sq: valueSq, value_en: valueEn, published: true });
-  if (error) failed("/admin/settings#content", error.message);
-  done("/admin/settings#content", !valueSq && !valueEn ? "Reset to default text" : "Homepage text saved");
+  done("/admin/settings/booking#blocked", "Date unblocked");
 }

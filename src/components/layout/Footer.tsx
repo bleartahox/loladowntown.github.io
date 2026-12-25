@@ -4,7 +4,8 @@ import { Logo } from "@/components/brand/Logo";
 import { Sprig, Star } from "@/components/brand/Ornaments";
 import type { BusinessSettings } from "@/types/content";
 import type { HoursLine } from "./HoursList";
-import { NAV_ITEMS } from "./nav-items";
+import { NAV_ITEMS, navHref, type NavHrefs } from "./nav-items";
+import { CmsLink } from "@/components/ui/CmsLink";
 import { LangSwitch } from "./LangSwitch";
 import { directionsUrl } from "@/config/site";
 
@@ -19,12 +20,14 @@ export async function Footer({
   showPhone,
   phoneNeedsVerification,
   showDelivery,
+  navHrefs,
 }: {
   business: BusinessSettings;
   hours: HoursLine[];
   showPhone: boolean;
   phoneNeedsVerification: boolean;
   showDelivery: boolean;
+  navHrefs?: NavHrefs;
 }) {
   const t = await getTranslations("footer");
   const tn = await getTranslations("nav");
@@ -63,15 +66,15 @@ export async function Footer({
               </li>
               {NAV_ITEMS.filter((i) => i.key !== "findUs").map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={link}>
+                  <CmsLink href={navHref(item.key, item.href, navHrefs)} className={link}>
                     {tn(item.key)}
-                  </Link>
+                  </CmsLink>
                 </li>
               ))}
               <li>
-                <Link href="/reservations" className={link}>
+                <CmsLink href={navHref("book", "/reservations", navHrefs)} className={link}>
                   {tn("book")}
-                </Link>
+                </CmsLink>
               </li>
             </ul>
           </nav>
@@ -133,9 +136,9 @@ export async function Footer({
                 </li>
               )}
               <li className="mt-3">
-                <Link href="/reservations" className="btn btn-sm">
+                <CmsLink href={navHref("book", "/reservations", navHrefs)} className="btn btn-sm">
                   {tn("book")}
-                </Link>
+                </CmsLink>
               </li>
             </ul>
           </div>
@@ -153,7 +156,7 @@ export async function Footer({
             </Link>
             <LangSwitch />
             <a href="#top" className="link-u py-1">
-              {tn("backToTop")} ↑
+              {tn("backToTop")}
             </a>
           </div>
         </div>

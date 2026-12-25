@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { MartiniOlive, OliveBranch, Seashell } from "@/components/brand/Illustrations";
 import { Arrow } from "@/components/ui/Eyebrow";
 import { Star } from "@/components/brand/Ornaments";
@@ -7,6 +8,8 @@ import { Star } from "@/components/brand/Ornaments";
 /** Blush printed-invitation section: "Somewhere between day and night." */
 export async function IntroSection() {
   const t = await getTranslations("intro");
+  const cms = await getCms();
+  const tags = t("tags").split("·").map((s) => s.trim()).filter(Boolean);
   const icons = [
     { Icon: OliveBranch, label: t("olive") },
     { Icon: Seashell, label: t("shell") },
@@ -27,7 +30,12 @@ export async function IntroSection() {
               ))}
             </ul>
             <p className="t-serif-caps mt-8 short:mt-4">
-              Tapas<span className="mx-3 opacity-50">·</span>Cocktails<span className="mx-3 opacity-50">·</span>Moments
+              {tags.map((tag, i) => (
+                <span key={i}>
+                  {i > 0 && <span className="mx-3 opacity-50">·</span>}
+                  {tag}
+                </span>
+              ))}
             </p>
             <Star className="twinkle my-9 h-5 w-5 text-lola short:my-4" />
             <h2 id="intro-title" data-reveal className="t-editorial max-w-[14ch]">
@@ -36,9 +44,9 @@ export async function IntroSection() {
             <p data-reveal style={{ ["--delay" as string]: "120ms" }} className="t-body-lg mt-8 max-w-[52ch] text-fg-2 short:mt-3">
               {t("body")}
             </p>
-            <Link href="/about" className="link-arrow mt-10 short:mt-5">
+            <CmsLink href={cms.href("home.intro.cta", "/about")} className="link-arrow mt-10 short:mt-5">
               {t("cta")} <Arrow />
-            </Link>
+            </CmsLink>
           </div>
         </div>
       </div>

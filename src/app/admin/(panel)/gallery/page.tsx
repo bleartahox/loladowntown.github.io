@@ -99,6 +99,9 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
                     <input name="caption_en" defaultValue={g.caption_en ?? ""} className={inputCls} />
                   </AField>
                   <Selects category={g.category} mode={g.mode} />
+                  <AField label="Replace photo (optional)" hint="Keeps the descriptions and order. The old photo stays in the media library." wide>
+                    <ImageInput required={false} />
+                  </AField>
                   <AField label="Order" hint="Lower numbers come first.">
                     <input name="sort_order" type="number" defaultValue={g.sort_order} className={inputCls} />
                   </AField>
@@ -111,7 +114,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
                 </form>
                 <form action={deleteGalleryImage} className="mt-3">
                   <input type="hidden" name="id" value={g.id} />
-                  <button className="text-[13px] text-[#8c1d18] underline">Delete photo</button>
+                  <button className="text-[13px] text-[#8c1d18] underline">Remove from gallery</button>
                 </form>
               </div>
             </li>

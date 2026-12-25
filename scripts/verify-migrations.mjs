@@ -37,12 +37,23 @@ for (const file of readdirSync(dir).sort()) {
   await db.exec(readFileSync(path.join(dir, file), "utf8"));
   ok(file);
 }
-// Supabase grants table privileges to API roles by default; mimic that.
-await db.exec(`
-  grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
-  revoke all on public.reservations, public.notification_logs, public.admin_profiles from anon;
-  grant select, insert, update, delete on storage.objects to anon, authenticated;
-`);
+// New Supabase projects do NOT grant public tables to the API roles
+// automatically: the migrations must do it (20261226000000_api_grants.sql).
+// Only Supabase-owned storage.objects is granted here, as Supabase does.
+await db.exec(`grant select, insert, update, delete on storage.objects to anon, authenticated;`);
+{
+  const writes = await db.query(`
+    select table_name, privilege_type from information_schema.role_table_grants
+    where grantee = 'anon' and table_schema = 'public' and privilege_type <> 'SELECT'`);
+  if (writes.rows.length) fail(`anon has write privileges: ${writes.rows.map((r) => `${r.table_name}:${r.privilege_type}`).join(", ")}`);
+  else ok("anon has no write privilege on any public table");
+  const missing = await db.query(`
+    select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'r'
+      and not has_table_privilege('service_role', c.oid, 'select, insert, update, delete')`);
+  if (missing.rows.length) fail(`service_role lacks privileges on: ${missing.rows.map((r) => r.relname).join(", ")}`);
+  else ok("service_role has full privileges on every public table");
+}
 await db.exec(readFileSync(path.join(root, "supabase", "seed.sql"), "utf8"));
 ok("seed.sql");
 
@@ -69,6 +80,16 @@ async function as(role, sub, fn) {
     await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`);
   }
 }
+const check = (cond, good, bad) => (cond ? ok(good) : fail(bad));
+/** Rows a write affected; a missing table privilege (42501) counts as 0: refused outright. */
+async function rowsWritten(sql) {
+  try {
+    return (await db.query(sql)).rows.length;
+  } catch (e) {
+    if (e.code === "42501") return 0;
+    throw e;
+  }
+}
 async function expectError(label, sql) {
   try {
     await db.query(sql);
@@ -90,8 +111,8 @@ await as("anon", null, async () => {
     "anon cannot insert reservations",
     `insert into public.reservations (reference, idempotency_key, reservation_date, reservation_time, starts_at, party_size, guest_name, guest_phone, guest_email) values ('LOLA-XYZ234', gen_random_uuid(), '2030-01-01','19:00','2030-01-01T18:00:00Z',2,'Spam','+38343000000','x@y.z')`,
   );
-  const upd = await db.query(`update public.menu_items set price_cents = 1 returning id`);
-  upd.rows.length === 0 ? ok("anon cannot update menu items") : fail("anon updated a menu item");
+  const upd = await rowsWritten(`update public.menu_items set price_cents = 1 returning id`);
+  upd === 0 ? ok("anon cannot update menu items") : fail("anon updated a menu item");
   const hours = await db.query(`select count(*)::int as n from public.opening_hours`);
   hours.rows[0].n === 7 ? ok("anon can read opening hours") : fail("opening hours not readable");
 });
@@ -118,7 +139,58 @@ await as("authenticated", ADMIN, async () => {
   ok("admin blocks a date");
 });
 
+console.log("CMS + contact messages…");
+await db.exec(`
+  insert into public.cms_published (section_id, content) values ('home.hero', '{"t":{"hero.dayLine1":{"en":"Live"}}}');
+  insert into public.cms_drafts (section_id, content) values ('home.hero', '{"t":{"hero.dayLine1":{"en":"Secret draft"}}}');
+  insert into public.cms_drafts (section_id, content) values ('home.intro', '{"t":{"intro.body":{"en":"Other draft"}}}');
+`);
+await db.query(`set role service_role`);
+await db.query(`insert into public.contact_messages (name, email, message) values ('Arta', 'arta@example.com', 'A table for eight on Friday?')`);
+await db.exec(`reset role`);
+ok("server (service role) stores a contact message");
+
+await as("anon", null, async () => {
+  const pub = await db.query(`select section_id from public.cms_published`);
+  check(pub.rows.length === 1, "anon reads published content", "anon cannot read published content");
+  await expectError("anon cannot read drafts", `select * from public.cms_drafts`);
+  await expectError("anon cannot read revisions", `select * from public.cms_revisions`);
+  await expectError("anon cannot read the media library", `select * from public.media_assets`);
+  await expectError("anon cannot read contact messages", `select * from public.contact_messages`);
+  await expectError("anon cannot insert contact messages", `insert into public.contact_messages (name, email, message) values ('Spam', 'x@y.zz', 'spam spam spam')`);
+  await expectError("anon cannot publish", `select public.cms_publish('home.hero', '{}'::jsonb)`);
+  const w = await rowsWritten(`update public.cms_published set content = '{}' returning section_id`);
+  check(w === 0, "anon cannot change published content", "anon changed published content");
+});
+
+await as("authenticated", USER, async () => {
+  const d = await db.query(`select * from public.cms_drafts`);
+  check(d.rows.length === 0, "non-admin sees no drafts", "non-admin sees drafts");
+  const m = await db.query(`select * from public.contact_messages`);
+  check(m.rows.length === 0, "non-admin sees no contact messages", "non-admin reads contact messages");
+  await expectError("non-admin cannot publish", `select public.cms_publish('home.hero', '{}'::jsonb)`);
+});
+
+await as("authenticated", ADMIN, async () => {
+  const v1 = await db.query(`select public.cms_publish('home.hero', '{"t":{"hero.dayLine1":{"en":"Published v2"}}}'::jsonb) as v`);
+  check(v1.rows[0].v === 2, "admin publishes a section (version 2)", `publish version ${JSON.stringify(v1.rows)}`);
+  const d = await db.query(`select section_id from public.cms_drafts order by section_id`);
+  check(JSON.stringify(d.rows.map((r) => r.section_id)) === '["home.intro"]', "publishing clears only that section's draft", `drafts after publish: ${JSON.stringify(d.rows)}`);
+  await db.query(`select public.cms_publish('home.hero', '{}'::jsonb)`);
+  const r = await db.query(`select version from public.cms_revisions where section_id = 'home.hero' order by version`);
+  check(r.rows.length === 2 && r.rows[1].version === 3, "every publish is kept in the history", `revisions ${JSON.stringify(r.rows)}`);
+  const m = await db.query(`update public.contact_messages set status = 'read', read_at = now() returning status`);
+  check(m.rows[0]?.status === "read", "admin marks a message as read", "admin cannot update messages");
+  const del = await db.query(`delete from public.contact_messages returning id`);
+  check(del.rows.length === 1, "admin deletes a message", "admin cannot delete messages");
+});
+
 console.log("Constraints…");
+await expectError("rejects a malformed section id", `insert into public.cms_drafts (section_id) values ('Home Hero')`);
+await expectError("rejects non-object content", `insert into public.cms_published (section_id, content) values ('a.b', '[]')`);
+await expectError("rejects an invalid contact email", `insert into public.contact_messages (name, email, message) values ('Arta', 'nope', 'Long enough message')`);
+await expectError("rejects an unknown message status", `insert into public.contact_messages (name, email, message, status) values ('Arta', 'a@b.cc', 'Long enough message', 'spam')`);
+await expectError("rejects a too-short message", `insert into public.contact_messages (name, email, message) values ('Arta', 'a@b.cc', 'hi')`);
 await expectError(
   "rejects invalid reservation status",
   `update public.reservations set status = 'maybe'`,

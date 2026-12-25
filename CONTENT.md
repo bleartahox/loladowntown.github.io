@@ -58,8 +58,8 @@ Guests are always told it is a *request*. The website never tells them their tab
 - **Business details:**
   - phone and Wolt link, with their "verified" switches
   - Google Maps link
-  - Instagram
-  - hero photos for day and night
+  - Instagram (now under Global settings → Social media)
+  - hero photos for day and night (now under Home → Hero)
 - **Opening hours:** use "Till late" rather than inventing a closing time.
 - **Holidays & exceptions:** closed days also block online table requests.
 - **Booking rules:**
@@ -69,8 +69,9 @@ Guests are always told it is a *request*. The website never tells them their tab
   - minimum notice
   - how many days ahead
 - **Blocked dates:** for private events or full houses.
-- **Homepage text:** rewrite the main homepage lines in both languages. Clear both boxes to go back to the original.
-- **Menu QR code:** downloads are available once the live domain is configured.
+- **Page text and photos (CMS):** every page has its own entry in the sidebar (Home, The Place, Menu, Events, Gallery, Reservations, Contact, Privacy Policy, Global settings), split into sections. Each text has **Shqip | English** tabs; "Use original" puts the shipped text back. Save draft → Preview → Publish, per section. Published versions can be restored as a draft.
+- **Messages:** what visitors send through the contact form (All / Unread / Read / Archived, search, reply by email, archive, delete).
+- **Menu QR code** (Global settings → Business information): downloads are available once the live domain is configured.
 
 ## Brand voice (for new copy)
 

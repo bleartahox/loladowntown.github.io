@@ -157,16 +157,6 @@ export const getReservationSettings = cache(async (): Promise<{ settings: Reserv
   };
 });
 
-/** Editable homepage copy (content_sections). Returns key → {sq,en} */
-export const getContentOverrides = cache(async (): Promise<Record<string, { sq: string; en: string }>> => {
-  if (!hasSupabase()) return {};
-  const { data, error } = await publicClient().from("content_sections").select("*").eq("published", true);
-  if (error) logError("content", error);
-  const out: Record<string, { sq: string; en: string }> = {};
-  for (const r of data ?? []) out[String(r.key)] = { sq: String(r.value_sq ?? ""), en: String(r.value_en ?? "") };
-  return out;
-});
-
 /** Whether contact/delivery links may be shown (verified, or demo preview). */
 export function linkVisibility(business: BusinessSettings) {
   const demo = !hasSupabase();

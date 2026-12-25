@@ -5,15 +5,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { Arrow } from "@/components/ui/Eyebrow";
 
 /**
- * Contact form on /contact. It sends to the PHP endpoint php-contact/api.php
- * (NEXT_PUBLIC_CONTACT_ENDPOINT), which validates again, saves to MySQL and
- * can email Lola. Without the endpoint the form says plainly that it can't
- * send yet instead of pretending.
+ * Contact form on /contact. It sends to /api/contact, which validates again
+ * and stores the message in Supabase (Admin → Messages). Success is only
+ * shown once the server confirms the message was stored. Without the
+ * database the form says plainly that it can't send yet.
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+const ENDPOINT = "/api/contact";
 
 type Field = "name" | "email" | "phone" | "message";
-type Status = "idle" | "sending" | "sent" | "rate" | "server";
+type Status = "idle" | "sending" | "sent" | "rate" | "server" | "offline";
 
 const ERROR_KEY: Record<Field, "eName" | "eEmail" | "ePhone" | "eMessage"> = {
   name: "eName",
@@ -22,7 +22,7 @@ const ERROR_KEY: Record<Field, "eName" | "eEmail" | "ePhone" | "eMessage"> = {
   message: "eMessage",
 };
 
-/** Same rules as php-contact/lib.php contact_validate() */
+/** Same rules as src/lib/contact/schema.ts (checked again on the server) */
 function validate(v: Record<Field, string>): Field[] {
   const bad: Field[] = [];
   const len = (s: string) => [...s].length;
@@ -33,7 +33,7 @@ function validate(v: Record<Field, string>): Field[] {
   return bad;
 }
 
-export function ContactForm() {
+export function ContactForm({ enabled }: { enabled: boolean }) {
   const t = useTranslations("contactForm");
   const locale = useLocale();
   const [status, setStatus] = useState<Status>("idle");
@@ -48,7 +48,7 @@ export function ContactForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!ENDPOINT || status === "sending") return;
+    if (!enabled || status === "sending") return;
     const fd = new FormData(e.currentTarget);
     const values = Object.fromEntries(
       (["name", "email", "phone", "message"] as Field[]).map((k) => [k, String(fd.get(k) ?? "").trim()]),
@@ -81,7 +81,7 @@ export function ContactForm() {
         setInvalid(data.fields);
         setStatus("idle");
       } else {
-        setStatus(data?.error === "rate" ? "rate" : "server");
+        setStatus(data?.error === "rate" ? "rate" : data?.error === "offline" ? "offline" : "server");
       }
     } catch {
       setStatus("server");
@@ -95,7 +95,7 @@ export function ContactForm() {
     className: "input",
     "aria-invalid": invalid.includes(name) || undefined,
     "aria-describedby": invalid.includes(name) ? `c-${name}-err` : undefined,
-    disabled: !ENDPOINT,
+    disabled: !enabled,
   });
   const err = (name: Field) =>
     invalid.includes(name) && (
@@ -117,7 +117,7 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-7 max-md:gap-5">
-      {!ENDPOINT && <p className="border-l-2 border-lola pl-4 text-[15px] text-fg-2">{t("offline")}</p>}
+      {(!enabled || status === "offline") && <p className="border-l-2 border-lola pl-4 text-[15px] text-fg-2">{t("offline")}</p>}
 
       {/* Honeypot: hidden from people, bots fill it in */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -154,7 +154,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <button type="submit" className="btn" disabled={!ENDPOINT || status === "sending"} aria-disabled={!ENDPOINT || status === "sending"}>
+        <button type="submit" className="btn" disabled={!enabled || status === "sending"} aria-disabled={!enabled || status === "sending"}>
           {status === "sending" ? t("sending") : t("send")} <Arrow />
         </button>
       </div>

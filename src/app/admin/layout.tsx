@@ -26,7 +26,7 @@ export default function AdminRootLayout({ children }: { children: ReactNode }) {
               way to sign in. Connect Supabase (see <code>DEPLOYMENT.md</code>) to enable the staff dashboard.
             </p>
             <Link href="/sq" className="w-fit border border-ink px-4 py-2 font-bold">
-              ← Back to the website
+              Back to the website
             </Link>
           </main>
         )}

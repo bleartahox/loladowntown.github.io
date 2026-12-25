@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { CmsLink } from "@/components/ui/CmsLink";
+import { getCms } from "@/lib/cms/public";
 import { Photo } from "@/components/ui/Photo";
 import { Arrow, Eyebrow } from "@/components/ui/Eyebrow";
 import { MartiniOlive, OliveBranch, Seashell } from "@/components/brand/Illustrations";
@@ -23,6 +24,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const tc = await getTranslations("common");
   const placeholder = isDemoMode() ? tc("photoPlaceholder") : undefined;
   const details = t.raw("details") as string[];
+  const cms = await getCms(locale);
 
   return (
     <>
@@ -37,12 +39,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </h1>
           <p className="place-lead place-gap max-w-[40ch] font-serif leading-snug">{t("lead")}</p>
           <div className="place-gap flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link href="/reservations" className="btn">
+            <CmsLink href={cms.href("about.hero.cta", "/reservations")} className="btn">
               {t("cta")} <Arrow />
-            </Link>
-            <Link href="/contact" className="link-arrow">
+            </CmsLink>
+            <CmsLink href={cms.href("about.hero.findUs", "/contact")} className="link-arrow">
               {t("findUs")} <Arrow />
-            </Link>
+            </CmsLink>
           </div>
           <div data-draw className="absolute -top-3 right-0 w-[78px] sm:w-[96px] lg:hidden">
             <EspressoSun className="h-auto w-full" />
@@ -53,7 +55,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <EspressoSun className="h-auto w-full" />
           </div>
           <div className="place-photo w-full min-w-0 lg:w-auto" data-reveal="mask">
-            <Photo className="h-full w-full" art="door-day" alt={t("titleB")} priority placeholderLabel={placeholder} sizes="(min-width:1024px) 40vw, 100vw" />
+            <Photo className="h-full w-full" src={cms.src("about.hero.photo")} art="door-day" alt={cms.alt("about.hero.photo") ?? t("titleB")} priority placeholderLabel={placeholder} sizes="(min-width:1024px) 40vw, 100vw" />
           </div>
         </div>
       </section>
@@ -61,7 +63,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* 2 · Lola by day */}
       <section className="wrap grid-12 gap-y-10 pb-[clamp(24px,5vh,64px)] pt-[clamp(56px,10vh,120px)]">
         <div className="col-span-12 md:col-span-7" data-reveal="mask">
-          <Photo eager className="aspect-[5/4]" art="arch-day" alt={t("dayTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 58vw, 100vw" />
+          <Photo eager className="aspect-[5/4]" src={cms.src("about.day.photo")} art="arch-day" alt={cms.alt("about.day.photo") ?? t("dayTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 58vw, 100vw" />
         </div>
         <div className="col-span-12 self-end md:col-span-4 md:col-start-9">
           <h2 className="t-title">{t("dayTitle")}</h2>
@@ -94,7 +96,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
           <div className="col-span-12 md:col-span-6 md:col-start-7">
             <div className="arch" data-reveal="arch">
-              <Photo className="aspect-[3/4]" art="arch-night" alt={t("nightTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 50vw, 100vw" parallax />
+              <Photo className="aspect-[3/4]" src={cms.src("about.night.photo")} art="arch-night" alt={cms.alt("about.night.photo") ?? t("nightTitle")} placeholderLabel={placeholder} sizes="(min-width:768px) 50vw, 100vw" parallax />
             </div>
           </div>
         </div>
@@ -119,12 +121,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </ol>
           <div className="col-span-12 grid-12 mt-6 max-md:mt-2 max-md:items-end md:contents">
             <div className="col-span-6 md:col-span-5 md:row-start-2 md:self-start" data-reveal>
-              <Photo className="aspect-square" art="mosaic" alt={details[3] ?? ""} placeholderLabel={placeholder} sizes="40vw" />
+              <Photo className="aspect-square" src={cms.src("about.details.photo")} art="mosaic" alt={cms.alt("about.details.photo") ?? details[3] ?? ""} placeholderLabel={placeholder} sizes="40vw" />
             </div>
             <div className="col-span-6 mt-8 self-end max-md:mt-0 md:col-span-6 md:col-start-7 md:row-start-3 md:mt-0 md:self-start">
-              <Link href="/reservations" className="btn">
-                {t("cta")} <Arrow />
-              </Link>
+              <CmsLink href={cms.href("about.details.cta", "/reservations")} className="btn">
+                {t("finalCta")} <Arrow />
+              </CmsLink>
             </div>
           </div>
         </div>

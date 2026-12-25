@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** File input that also records the image's natural size (needed for layout without shifts). */
-export function ImageInput({ name = "file", className = "" }: { name?: string; className?: string }) {
+export function ImageInput({ name = "file", className = "", required = true }: { name?: string; className?: string; required?: boolean }) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [preview, setPreview] = useState<string | null>(null);
   return (
@@ -11,7 +11,7 @@ export function ImageInput({ name = "file", className = "" }: { name?: string; c
       <input
         type="file"
         name={name}
-        required
+        required={required}
         accept="image/jpeg,image/png,image/webp,image/avif"
         className={className}
         onChange={(e) => {

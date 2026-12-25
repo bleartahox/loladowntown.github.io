@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { NAV_ITEMS } from "./nav-items";
+import { NAV_ITEMS, navHref, type NavHrefs } from "./nav-items";
 import { LangSwitch } from "./LangSwitch";
 import { ModeSwitch } from "./ModeSwitch";
 import { MartiniOlive } from "@/components/brand/Illustrations";
@@ -18,11 +18,13 @@ export function MobileMenu({
   onOpenChange,
   hours,
   instagramUrl,
+  navHrefs,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   hours: HoursLine[];
   instagramUrl: string;
+  navHrefs?: NavHrefs;
 }) {
   const t = useTranslations("nav");
   const tc = useTranslations("hours");
@@ -110,7 +112,7 @@ export function MobileMenu({
               {NAV_ITEMS.map((item, i) => (
                 <li key={item.href} className="mm-item" style={{ ["--i" as string]: i }}>
                   <Link
-                    href={item.href}
+                    href={navHref(item.key, item.href, navHrefs)}
                     onClick={() => onOpenChange(false)}
                     className="group flex items-baseline justify-between border-b border-line-soft py-3 max-md:py-2 short:py-1.5"
                   >
@@ -124,7 +126,7 @@ export function MobileMenu({
           </nav>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 max-md:mt-5 max-md:gap-3 short:mt-4">
-            <Link href="/reservations" className="btn" onClick={() => onOpenChange(false)}>
+            <Link href={navHref("book", "/reservations", navHrefs)} className="btn" onClick={() => onOpenChange(false)}>
               {t("book")}
             </Link>
             <ModeSwitch />

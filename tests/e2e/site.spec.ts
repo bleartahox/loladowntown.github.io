@@ -177,3 +177,42 @@ test.describe("security", () => {
     expect(sitemap).not.toContain("/events/"); // demo events are never listed
   });
 });
+
+test.describe("CMS & contact (demo mode)", () => {
+  test("editable copy renders from the translations (privacy, intro tags, location labels)", async ({ page }) => {
+    await page.goto("/en/privacy");
+    await expect(page.getByRole("heading", { level: 2, name: "Who we are" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(7);
+    await page.goto("/en");
+    await expect(page.locator("#intro .t-serif-caps")).toHaveText(/Tapas\s*·\s*Cocktails\s*·\s*Moments/);
+    await expect(page.locator("#location-title")).toBeVisible();
+  });
+
+  test("contact form says honestly that it is not connected", async ({ page }) => {
+    await page.goto("/en/contact");
+    await expect(page.getByText("The contact form isn't connected yet")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Send message/ })).toBeDisabled();
+  });
+
+  test("contact API validates, blocks bots and never pretends to store", async ({ request }) => {
+    const base = { name: "Arta Berisha", email: "arta@example.com", phone: "", message: "A table for eight on Friday?", lang: "en", website: "", elapsedMs: 6000 };
+    // One client address per run: the endpoint allows 5 messages an hour per address
+    const headers = { "x-real-ip": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` };
+    const bad = await request.post("/api/contact", { headers, data: { ...base, email: "nope", message: "hi" } });
+    expect(bad.status()).toBe(422);
+    expect((await bad.json()).fields).toEqual(["email", "message"]);
+    const bot = await request.post("/api/contact", { headers, data: { ...base, website: "http://spam" } });
+    expect(bot.status()).toBe(400);
+    const demo = await request.post("/api/contact", { headers, data: base });
+    expect(demo.status()).toBe(503);
+    expect(await demo.json()).toEqual({ ok: false, error: "offline" });
+  });
+
+  test("draft preview needs an admin session", async ({ page }) => {
+    const res = await page.goto("/api/cms/preview?path=/sq");
+    expect(page.url()).toContain("/admin/login");
+    expect(res?.status()).toBeLessThan(500);
+    await page.goto("/en");
+    await expect(page.getByText("DRAFT PREVIEW")).toHaveCount(0);
+  });
+});

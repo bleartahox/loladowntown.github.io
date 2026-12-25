@@ -18,7 +18,7 @@
 - [ ] Albanian copy read through by a native speaker from Prishtina.
 
 ## Reservations
-- [ ] Booking windows, guest limits, notice and days-ahead defined (Settings → Booking rules).
+- [ ] Booking windows, guest limits, notice and days-ahead defined (Reservations → Booking rules).
 - [ ] Test request submitted on the live site. Check the email arrives at `RESERVATION_NOTIFY_EMAIL` and the guest copy arrives.
 - [ ] Staff know the confirm/decline routine and who checks the dashboard when.
 
