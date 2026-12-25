@@ -51,9 +51,9 @@ export default async function Overview() {
         <section>
           <h2 className="mb-4 text-[13px] font-bold uppercase tracking-[0.16em]">Today&apos;s tables</h2>
           {todayRes.data?.length ? (
-            <ul className="border-t border-ink">
+            <ul className="border-t border-transparent">
               {todayRes.data.map((r) => (
-                <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/20 py-3">
+                <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-transparent py-3">
                   <span className="w-14 font-mono text-[17px] font-bold">{String(r.reservation_time).slice(0, 5)}</span>
                   <span className="flex-1 font-semibold">{r.guest_name}</span>
                   <span>{r.party_size} guests</span>
@@ -73,9 +73,9 @@ export default async function Overview() {
           <section>
             <h2 className="mb-4 text-[13px] font-bold uppercase tracking-[0.16em]">Coming up</h2>
             {events.data?.length ? (
-              <ul className="border-t border-ink">
+              <ul className="border-t border-transparent">
                 {events.data.map((e) => (
-                  <li key={e.id} className="border-b border-ink/20 py-3">
+                  <li key={e.id} className="border-b border-transparent py-3">
                     <Link href={`/admin/events/${e.id}`} className="font-semibold hover:underline">
                       {e.title_en}
                     </Link>
@@ -94,9 +94,9 @@ export default async function Overview() {
           <section>
             <h2 className="mb-4 text-[13px] font-bold uppercase tracking-[0.16em]">New messages</h2>
             {recentMsgs.data?.length ? (
-              <ul className="border-t border-ink">
+              <ul className="border-t border-transparent">
                 {recentMsgs.data.map((m) => (
-                  <li key={m.id} className="border-b border-ink/20 py-3">
+                  <li key={m.id} className="border-b border-transparent py-3">
                     <Link href={`/admin/messages/${m.id}`} className="font-semibold hover:underline">
                       {m.name}
                     </Link>

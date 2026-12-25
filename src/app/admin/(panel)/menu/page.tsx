@@ -54,9 +54,9 @@ export default async function MenuAdmin({ searchParams }: { searchParams: Promis
             {!list.length ? (
               <p className="text-ink/60">No dishes yet.</p>
             ) : (
-              <ul className="border-t border-ink">
+              <ul className="border-t border-transparent">
                 {list.map((i, idx) => (
-                  <li key={i.id} className="flex flex-wrap items-center gap-3 border-b border-ink/20 py-3">
+                  <li key={i.id} className="flex flex-wrap items-center gap-3 border-b border-transparent py-3">
                     <div className="flex flex-col">
                       <form action={moveMenuItem}>
                         <input type="hidden" name="id" value={i.id} />

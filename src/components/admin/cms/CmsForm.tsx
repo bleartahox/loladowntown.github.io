@@ -59,7 +59,7 @@ export function CmsForm({ action, sectionId, children, footer }: { action: Actio
       <form ref={formRef} onSubmit={onSubmit} onChange={() => setDirty(true)} noValidate className="grid gap-0" aria-busy={pending}>
         <StatusLine state={state} pending={pending} />
         {children}
-        <div className="sticky bottom-0 z-10 -mx-5 mt-8 flex flex-wrap items-center gap-3 border-t border-ink bg-paper/95 px-5 py-4 backdrop-blur md:-mx-12 md:px-12">
+        <div className="sticky bottom-0 z-10 -mx-5 mt-8 flex flex-wrap items-center gap-3 border-t border-transparent bg-paper/95 px-5 py-4 backdrop-blur md:-mx-12 md:px-12">
           {footer}
           <span className="ml-auto text-[13px] text-ink/60" aria-live="polite">
             {pending ? "Saving…" : dirty ? "Unsaved changes" : ""}

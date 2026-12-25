@@ -43,7 +43,7 @@ export function AdminNav({ groups, unread }: { groups: NavGroup[]; unread: numbe
   }
 
   const linkCls = (active: boolean) =>
-    `flex items-center justify-between gap-2 border-l-2 py-1.5 pl-3 pr-2 text-[14px] leading-snug ${active ? "border-lola bg-paper/10 font-bold text-lola" : "border-transparent text-paper/75 hover:border-paper/40 hover:text-paper"}`;
+    `flex items-center justify-between gap-2 border-l-2 py-1.5 pl-3 pr-2 text-[14px] leading-snug ${active ? "border-transparent bg-paper/10 font-bold text-lola" : "border-transparent text-paper/75 hover:text-paper"}`;
 
   const Badge = ({ n }: { n: number }) => (n > 0 ? <span className="min-w-6 bg-lola px-1.5 text-center text-[12px] font-bold text-ink">{n}</span> : null);
 
@@ -98,7 +98,7 @@ export function AdminNav({ groups, unread }: { groups: NavGroup[]; unread: numbe
                   </button>
                 </div>
                 {isOpen && (
-                  <ul className="mb-2 ml-3 mt-1 grid gap-0.5 border-l border-paper/15">
+                  <ul className="mb-2 ml-3 mt-1 grid gap-0.5 border-l border-transparent">
                     {g.links.map((l: NavLink) => {
                       const here = matches(l.href, pathname, search) || (l.href.split("?")[0] !== "/admin/messages" && pathname.startsWith(`${l.href}/`) && l.href !== "/admin/menu");
                       return (

@@ -52,9 +52,9 @@ export default async function Categories({ searchParams }: { searchParams: Promi
         Categories with no published dishes are hidden on the website automatically. “Highlight” decides whether a category is emphasised in Lola (day) or Lolita (night) mode; the full menu is always available.
       </PageTitle>
       <Flash ok={sp.ok} error={sp.error} />
-      <ul className="grid gap-0 border-t border-ink">
+      <ul className="grid gap-0 border-t border-transparent">
         {data?.map((c) => (
-          <li key={c.id} className="border-b border-ink/20 py-6">
+          <li key={c.id} className="border-b border-transparent py-6">
             <CategoryForm c={c} />
             <form action={deleteCategory} className="mt-2">
               <input type="hidden" name="id" value={c.id} />

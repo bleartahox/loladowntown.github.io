@@ -126,7 +126,7 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
       </form>
 
       {!isNew && (
-        <form action={deleteEvent} className="mt-16 border-t border-ink/20 pt-6">
+        <form action={deleteEvent} className="mt-16 border-t border-transparent pt-6">
           <input type="hidden" name="id" value={id} />
           <p className="mb-3 text-[14px] text-ink/65">Prefer “Archive”. Deleting removes the event permanently; linked table requests are kept.</p>
           <Btn variant="danger">Delete event</Btn>

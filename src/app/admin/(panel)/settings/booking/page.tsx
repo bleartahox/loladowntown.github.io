@@ -45,9 +45,9 @@ export default async function BookingSettings({ searchParams }: { searchParams: 
               <input type="number" name="max_days_ahead" min={1} max={365} defaultValue={rules?.max_days_ahead ?? 60} className={inputCls} />
             </AField>
           </div>
-          <div className="border-t border-ink">
+          <div className="border-t border-transparent">
             {ORDER.map((d) => (
-              <div key={d} className="grid items-end gap-3 border-b border-ink/15 py-3 sm:grid-cols-[130px_1fr_1fr_1fr_1fr]">
+              <div key={d} className="grid items-end gap-3 border-b border-transparent py-3 sm:grid-cols-[130px_1fr_1fr_1fr_1fr]">
                 <span className="pb-3 font-semibold">{DAYS[d]}</span>
                 {[0, 1].map((i) => (
                   <div key={i} className="contents">
@@ -70,9 +70,9 @@ export default async function BookingSettings({ searchParams }: { searchParams: 
 
       <Section id="blocked" title="Blocked dates" description="No online requests on these dates (private events, full house…). The website stays open.">
         {blocked?.length ? (
-          <ul className="mb-6 max-w-[700px] border-t border-ink">
+          <ul className="mb-6 max-w-[700px] border-t border-transparent">
             {blocked.map((x) => (
-              <li key={x.id} className="flex items-center justify-between gap-4 border-b border-ink/15 py-2">
+              <li key={x.id} className="flex items-center justify-between gap-4 border-b border-transparent py-2">
                 <span>
                   <strong>{x.date}</strong> {x.reason && `· ${x.reason}`}
                 </span>

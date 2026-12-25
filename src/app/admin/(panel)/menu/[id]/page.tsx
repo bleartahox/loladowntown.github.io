@@ -67,7 +67,7 @@ export default async function EditDish({ params, searchParams }: { params: Promi
               <Check key={a} name="allergens" label={a} defaultChecked={(v.allergens as string[]).includes(a)} />
             ))}
           </div>
-          <div className="mt-4 border-t border-ink/15 pt-4">
+          <div className="mt-4 border-t border-transparent pt-4">
             <Check name="allergens_verified" label="Allergens verified by the kitchen" defaultChecked={v.allergens_verified} hint="Only then are allergens shown to guests." />
           </div>
         </fieldset>
@@ -112,7 +112,7 @@ export default async function EditDish({ params, searchParams }: { params: Promi
       </form>
 
       {!isNew && (
-        <form action={deleteMenuItem} className="mt-16 border-t border-ink/20 pt-6">
+        <form action={deleteMenuItem} className="mt-16 border-t border-transparent pt-6">
           <input type="hidden" name="id" value={id} />
           <p className="mb-3 text-[14px] text-ink/65">Prefer “Unpublish” if the dish may come back. Deleting cannot be undone.</p>
           <Btn variant="danger">Delete dish</Btn>

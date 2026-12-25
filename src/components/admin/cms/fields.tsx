@@ -12,7 +12,7 @@ const LANG_LABEL: PerLang<string> = { sq: "Shqip", en: "English" };
 
 function FieldShell({ label, hint, children, changed }: { label: string; hint?: string; children: ReactNode; changed?: boolean }) {
   return (
-    <div className="grid gap-2 border-b border-ink/10 py-6">
+    <div className="grid gap-2 border-b border-transparent py-6">
       <div className="flex flex-wrap items-baseline gap-x-3">
         <span className="text-[13px] font-bold uppercase tracking-[0.12em]">{label}</span>
         {changed && <span className="bg-lola px-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">edited</span>}
@@ -29,7 +29,7 @@ function LangTabs({ label, render, errorFor }: { label: string; render: (lang: L
   const base = useId();
   return (
     <div>
-      <div role="tablist" aria-label={`${label}: language`} className="flex gap-0 border-b border-ink/25">
+      <div role="tablist" aria-label={`${label}: language`} className="flex gap-0 border-b border-transparent">
         {(["sq", "en"] as Lang[]).map((l) => (
           <button
             key={l}
@@ -47,7 +47,7 @@ function LangTabs({ label, render, errorFor }: { label: string; render: (lang: L
               }
             }}
             tabIndex={lang === l ? 0 : -1}
-            className={`-mb-px border-b-2 px-4 py-2 text-[13px] font-bold tracking-[0.04em] ${lang === l ? "border-ink text-ink" : "border-transparent text-ink/55 hover:text-ink"}`}
+            className={`-mb-px border-b-2 px-4 py-2 text-[13px] font-bold tracking-[0.04em] ${lang === l ? "border-transparent text-ink" : "border-transparent text-ink/55 hover:text-ink"}`}
           >
             {LANG_LABEL[l]}
             {errorFor(l) && <span aria-label="has an error" className="ml-1.5 inline-block h-2 w-2 rounded-full bg-[#b3261e]" />}
@@ -500,7 +500,7 @@ export function ImageField({
 
 export function FieldHeading({ label, hint }: { label: string; hint?: string }) {
   return (
-    <div className="mt-10 border-b border-ink pb-2 first:mt-0">
+    <div className="mt-10 border-b border-transparent pb-2 first:mt-0">
       <h3 className="font-serif text-[26px] leading-tight">{label}</h3>
       {hint && <p className="mt-1 max-w-[70ch] text-[13px] text-ink/65">{hint}</p>}
     </div>

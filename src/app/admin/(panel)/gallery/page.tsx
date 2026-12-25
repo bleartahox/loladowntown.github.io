@@ -71,7 +71,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
       ) : (
         <ul className="grid gap-8">
           {data.map((g) => (
-            <li key={g.id} className="grid gap-5 border-b border-ink/20 pb-8 md:grid-cols-[200px_1fr]">
+            <li key={g.id} className="grid gap-5 border-b border-transparent pb-8 md:grid-cols-[200px_1fr]">
               <div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={g.src} alt={g.alt_en} className="aspect-[4/5] w-full object-cover" />

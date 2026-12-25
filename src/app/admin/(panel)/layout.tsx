@@ -24,7 +24,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         <Suspense fallback={null}>
           <AdminNav groups={ADMIN_NAV} unread={unread ?? 0} />
         </Suspense>
-        <div className="hidden border-t border-paper/15 px-6 py-6 text-[13px] text-paper/70 md:block">
+        <div className="hidden border-t border-transparent px-6 py-6 text-[13px] text-paper/70 md:block">
           <p className="truncate">{profile.full_name || user.email}</p>
           <p className="uppercase tracking-[0.12em] text-paper/45">{profile.role}</p>
           <div className="mt-4 flex gap-4">

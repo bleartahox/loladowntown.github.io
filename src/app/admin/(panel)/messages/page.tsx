@@ -66,9 +66,9 @@ export default async function MessagesInbox({ searchParams }: { searchParams: Pr
       {!data?.length ? (
         <Empty>{q ? `No messages match “${q}”.` : filter === "unread" ? "No unread messages. All caught up." : "No messages here yet."}</Empty>
       ) : (
-        <ul className="border-t border-ink">
+        <ul className="border-t border-transparent">
           {data.map((m) => (
-            <li key={m.id} className={`border-b border-ink/15 ${m.status === "unread" ? "bg-[#fff9e3]" : ""}`}>
+            <li key={m.id} className={`border-b border-transparent ${m.status === "unread" ? "bg-[#fff9e3]" : ""}`}>
               <Link href={`/admin/messages/${m.id}?back=${encodeURIComponent(here)}`} className="grid gap-1 px-3 py-4 hover:bg-lola/30 md:grid-cols-[220px_1fr_150px] md:gap-6">
                 <span className="min-w-0">
                   <span className={`block truncate ${m.status === "unread" ? "font-bold" : "font-semibold"}`}>

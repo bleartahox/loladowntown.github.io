@@ -77,11 +77,11 @@ export default async function ReservationsAdmin({ searchParams }: { searchParams
       {!data?.length ? (
         <Empty>No reservations match these filters.</Empty>
       ) : (
-        <ul className="border-t border-ink">
+        <ul className="border-t border-transparent">
           {data.map((r) => {
             const ev = (r.events as unknown as { title_en: string } | null)?.title_en;
             return (
-              <li key={r.id} className="grid gap-4 border-b border-ink/20 py-5 lg:grid-cols-[150px_1fr_auto]">
+              <li key={r.id} className="grid gap-4 border-b border-transparent py-5 lg:grid-cols-[150px_1fr_auto]">
                 <div>
                   <p className="font-mono text-[20px] font-bold">{String(r.reservation_time).slice(0, 5)}</p>
                   <p className="text-[14px]">{new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(new Date(`${r.reservation_date}T00:00:00Z`))}</p>

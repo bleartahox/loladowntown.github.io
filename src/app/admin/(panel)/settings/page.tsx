@@ -82,7 +82,7 @@ export default async function SettingsAdmin({ searchParams }: { searchParams: Pr
           {ORDER.map((d) => {
             const r = h(d);
             return (
-              <div key={d} className="grid grid-cols-2 items-center gap-3 border-b border-ink/15 py-3 sm:grid-cols-[130px_110px_1fr_1fr_130px]">
+              <div key={d} className="grid grid-cols-2 items-center gap-3 border-b border-transparent py-3 sm:grid-cols-[130px_110px_1fr_1fr_130px]">
                 <span className="font-semibold">{DAYS[d]}</span>
                 <Check name={`closed_${d}`} label="Closed" defaultChecked={r?.closed} />
                 <AField label="Opens">
@@ -103,9 +103,9 @@ export default async function SettingsAdmin({ searchParams }: { searchParams: Pr
 
       <Section id="special" title="Holidays & exceptions" description="Closed days here also block online table requests for that date.">
         {special?.length ? (
-          <ul className="mb-6 max-w-[700px] border-t border-ink">
+          <ul className="mb-6 max-w-[700px] border-t border-transparent">
             {special.map((s) => (
-              <li key={s.id} className="flex items-center justify-between gap-4 border-b border-ink/15 py-2">
+              <li key={s.id} className="flex items-center justify-between gap-4 border-b border-transparent py-2">
                 <span>
                   <strong>{s.date}</strong> · {s.closed ? "Closed" : `${hhmm(s.opens_at)}–${hhmm(s.closes_at) || "late"}`} {s.note_en && `· ${s.note_en}`}
                 </span>

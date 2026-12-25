@@ -40,11 +40,11 @@ export default async function EventsAdmin({ searchParams }: { searchParams: Prom
       {!data?.length ? (
         <Empty>{archived ? "No archived events." : "No events yet. Add the next live night."}</Empty>
       ) : (
-        <ul className="border-t border-ink">
+        <ul className="border-t border-transparent">
           {data.map((e) => {
             const past = isPastInstant(e.starts_at);
             return (
-              <li key={e.id} className="flex flex-wrap items-center gap-4 border-b border-ink/20 py-4">
+              <li key={e.id} className="flex flex-wrap items-center gap-4 border-b border-transparent py-4">
                 <div className="h-16 w-12 shrink-0 bg-[#254df5]">
                   {e.poster_url && (
                     // eslint-disable-next-line @next/next/no-img-element

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 export function PageTitle({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-transparent pb-5">
       <div>
         <h1 className="font-serif text-[40px] leading-none md:text-[52px]">{title}</h1>
         {children && <p className="mt-3 max-w-[70ch] text-[15px] text-ink/70">{children}</p>}
@@ -26,7 +26,7 @@ export function Flash({ ok, error }: { ok?: string; error?: string }) {
 
 export function Section({ id, title, description, children }: { id?: string; title: string; description?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-b border-ink/15 py-10 first:pt-0">
+    <section id={id} className="scroll-mt-24 border-b border-transparent py-10 first:pt-0">
       <h2 className="text-[13px] font-bold uppercase tracking-[0.16em]">{title}</h2>
       {description && <p className="mt-2 max-w-[70ch] text-[14px] text-ink/65">{description}</p>}
       <div className="mt-6">{children}</div>

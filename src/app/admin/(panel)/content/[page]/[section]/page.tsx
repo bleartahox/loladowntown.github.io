@@ -163,9 +163,9 @@ export default async function SectionEditor({ params }: { params: Promise<{ page
           <section>
             <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.16em]">Published versions</h2>
             {revisions.length ? (
-              <ol className="grid gap-2 border-t border-ink/20 pt-2 text-[14px]">
+              <ol className="grid gap-2 border-t border-transparent pt-2 text-[14px]">
                 {revisions.map((r) => (
-                  <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-ink/10 pb-2">
+                  <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-transparent pb-2">
                     <span>
                       <strong>v{r.version}</strong> <span className="text-ink/60">{fmtDate(r.published_at)}</span>
                       {r.version === st.publishedVersion && <span className="ml-2 text-[12px] font-bold uppercase text-[#2f3d1c]">live</span>}
